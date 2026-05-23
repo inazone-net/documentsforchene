@@ -399,6 +399,87 @@
     line-height: 1.7;
   }
 
+  /* ── charts & diagrams ── */
+  .chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 6px; }
+  .vowel-chart { width: 100%; max-width: 530px; display: block; margin: 0 auto; }
+  .artic-diagram { width: 100%; max-width: 430px; display: block; margin: 0 auto; }
+  .chart-caption {
+    text-align: center;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10.5px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin: 4px 0 18px;
+    line-height: 1.9;
+  }
+  .artic-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    margin: 10px 0 8px;
+    padding: 12px 16px;
+    background: var(--paper-warm);
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+  }
+  .artic-legend-item {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 2.0;
+  }
+  .artic-legend-item .al-num {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--accent);
+    margin-right: 4px;
+  }
+  .cons-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 22px; }
+  .cons-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 12px; }
+  .cons-table th {
+    font-family: 'EB Garamond', serif;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: var(--ink-light);
+    font-weight: 500;
+    padding: 5px 4px 6px;
+    border: 1px solid var(--rule);
+    text-align: center;
+    background: var(--paper-warm);
+    white-space: nowrap;
+  }
+  .cons-table th small { font-size: 8px; display: block; color: var(--ink-faint); letter-spacing: 0; }
+  .cons-table td {
+    padding: 6px 5px;
+    text-align: center;
+    border: 1px solid rgba(212,201,188,0.5);
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.4;
+    min-width: 52px;
+  }
+  .cons-table .ct-manner {
+    font-family: 'EB Garamond', serif;
+    font-style: normal;
+    font-size: 10px;
+    color: var(--ink-light);
+    text-align: left;
+    padding: 6px 8px;
+    white-space: nowrap;
+    background: var(--paper-warm);
+    border-right: 1.5px solid var(--rule);
+  }
+  .cons-table .ct-manner small { display: block; font-size: 8.5px; color: var(--ink-faint); }
+  .cons-table .ct-on { background: rgba(250,246,240,0.9); }
+  .cons-table .ct-off { background: rgba(180,160,140,0.06); }
+  .ct-vl { color: #1a1410; }
+  .ct-vd { color: #3a5a7c; }
+  .ct-pair { display: inline-flex; gap: 10px; justify-content: center; align-items: center; }
+
   /* ── print ── */
   @media print {
     :root {
@@ -528,6 +609,135 @@
     <div class="essay-section">
       <div class="essay-section-title">3-1　基本単母音の長短ペア</div>
       <p class="essay-body">ドイツ語の母音は、長母音と短母音が音韻的に区別されます。長母音（ː付き）はより「緊張した（tense）」音で、短母音は比較的「弛緩した（lax）」開口度の大きい音になります。日本語も長音・短音の区別はありますが、ドイツ語では同時に音質（口の開き方・舌の位置）も変わる点が異なります。</p>
+
+      <div class="essay-section-sub">母音体系図（IPA Vokalviereck）</div>
+      <p class="essay-body">下図は IPA 母音四辺形です。縦軸が口の開き（上 = 閉 / 下 = 開）、横軸が舌の前後位置（左 = 前舌 / 右 = 後舌）を示します。●の色でカテゴリーを区別しています。破線矢印（→）は二重母音の移動方向です。</p>
+
+      <div class="chart-wrap">
+        <svg class="vowel-chart" viewBox="0 0 530 335" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dip" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto">
+              <polygon points="0 0, 6 2.5, 0 5" fill="#c4896a" opacity="0.85"/>
+            </marker>
+          </defs>
+
+          <!-- ── trapezoid grid ── -->
+          <line x1="130" y1="48" x2="455" y2="48" stroke="#d4c9bc" stroke-width="1.2"/>
+          <line x1="139" y1="88" x2="445" y2="88" stroke="#d4c9bc" stroke-width="0.6" stroke-dasharray="3,3"/>
+          <line x1="149" y1="128" x2="434" y2="128" stroke="#d4c9bc" stroke-width="1.2"/>
+          <line x1="159" y1="168" x2="422" y2="168" stroke="#d4c9bc" stroke-width="0.6" stroke-dasharray="3,3"/>
+          <line x1="168" y1="205" x2="412" y2="205" stroke="#d4c9bc" stroke-width="1.2"/>
+          <line x1="175" y1="238" x2="402" y2="238" stroke="#d4c9bc" stroke-width="0.6" stroke-dasharray="3,3"/>
+          <line x1="186" y1="270" x2="392" y2="270" stroke="#d4c9bc" stroke-width="1.2"/>
+
+          <!-- Left edge (front) and right edge (back) -->
+          <line x1="130" y1="48" x2="186" y2="270" stroke="#d4c9bc" stroke-width="1.2"/>
+          <line x1="455" y1="48" x2="392" y2="270" stroke="#d4c9bc" stroke-width="1.2"/>
+
+          <!-- Central dashed vertical -->
+          <line x1="293" y1="48" x2="289" y2="270" stroke="#d4c9bc" stroke-width="0.6" stroke-dasharray="4,4"/>
+
+          <!-- Row labels -->
+          <text x="5"  y="51"  fill="#b8ada4" font-size="9"   font-style="italic" font-family="serif">Close</text>
+          <text x="5"  y="91"  fill="#b8ada4" font-size="8.5" font-style="italic" font-family="serif">Near-cl.</text>
+          <text x="5"  y="131" fill="#b8ada4" font-size="9"   font-style="italic" font-family="serif">Close-mid</text>
+          <text x="5"  y="208" fill="#b8ada4" font-size="9"   font-style="italic" font-family="serif">Open-mid</text>
+          <text x="5"  y="241" fill="#b8ada4" font-size="8.5" font-style="italic" font-family="serif">Near-op.</text>
+          <text x="5"  y="273" fill="#b8ada4" font-size="9"   font-style="italic" font-family="serif">Open</text>
+
+          <!-- Column labels -->
+          <text x="130" y="22" fill="#b8ada4" font-size="9" text-anchor="middle" font-style="italic" font-family="serif">Front</text>
+          <text x="293" y="22" fill="#b8ada4" font-size="9" text-anchor="middle" font-style="italic" font-family="serif">Central</text>
+          <text x="455" y="22" fill="#b8ada4" font-size="9" text-anchor="middle" font-style="italic" font-family="serif">Back</text>
+
+          <!-- ── vowel dots ── -->
+
+          <!-- /i iː/ close front unrounded -->
+          <circle cx="130" cy="48" r="5" fill="#1a1410"/>
+          <text x="126" y="42" font-size="12.5" fill="#1a1410" text-anchor="end" font-style="italic" font-family="serif">i · iː</text>
+
+          <!-- /y yː/ close front rounded -->
+          <circle cx="158" cy="48" r="5" fill="#8b4a2a"/>
+          <text x="161" y="42" font-size="12.5" fill="#8b4a2a" font-style="italic" font-family="serif">y · yː</text>
+
+          <!-- /ɪ/ near-close near-front unrounded -->
+          <circle cx="148" cy="88" r="4.5" fill="#1a1410"/>
+          <text x="144" y="83" font-size="12.5" fill="#1a1410" text-anchor="end" font-style="italic" font-family="serif">ɪ</text>
+
+          <!-- /ʏ/ near-close near-front rounded -->
+          <circle cx="173" cy="88" r="4.5" fill="#8b4a2a"/>
+          <text x="176" y="83" font-size="12.5" fill="#8b4a2a" font-style="italic" font-family="serif">ʏ</text>
+
+          <!-- /e eː/ close-mid front unrounded -->
+          <circle cx="149" cy="128" r="5" fill="#1a1410"/>
+          <text x="145" y="122" font-size="12.5" fill="#1a1410" text-anchor="end" font-style="italic" font-family="serif">e · eː</text>
+
+          <!-- /ø øː/ close-mid front rounded -->
+          <circle cx="177" cy="128" r="5" fill="#8b4a2a"/>
+          <text x="180" y="122" font-size="12.5" fill="#8b4a2a" font-style="italic" font-family="serif">ø · øː</text>
+
+          <!-- /ɛ/ open-mid front unrounded -->
+          <circle cx="168" cy="205" r="5" fill="#1a1410"/>
+          <text x="164" y="199" font-size="12.5" fill="#1a1410" text-anchor="end" font-style="italic" font-family="serif">ɛ</text>
+
+          <!-- /œ/ open-mid front rounded -->
+          <circle cx="196" cy="205" r="5" fill="#8b4a2a"/>
+          <text x="199" y="199" font-size="12.5" fill="#8b4a2a" font-style="italic" font-family="serif">œ</text>
+
+          <!-- /ə/ mid central -->
+          <circle cx="290" cy="168" r="5" fill="#7a6d62"/>
+          <text x="296" y="162" font-size="12.5" fill="#7a6d62" font-style="italic" font-family="serif">ə</text>
+
+          <!-- /ɐ/ near-open central -->
+          <circle cx="290" cy="238" r="5" fill="#7a6d62"/>
+          <text x="296" y="232" font-size="12.5" fill="#7a6d62" font-style="italic" font-family="serif">ɐ</text>
+
+          <!-- /a aː/ open front unrounded -->
+          <circle cx="186" cy="270" r="5" fill="#1a1410"/>
+          <text x="182" y="264" font-size="12.5" fill="#1a1410" text-anchor="end" font-style="italic" font-family="serif">a · aː</text>
+
+          <!-- /u uː/ close back rounded -->
+          <circle cx="455" cy="48" r="5" fill="#3a5a7c"/>
+          <text x="459" y="42" font-size="12.5" fill="#3a5a7c" font-style="italic" font-family="serif">u · uː</text>
+
+          <!-- /ʊ/ near-close back rounded -->
+          <circle cx="438" cy="88" r="4.5" fill="#3a5a7c"/>
+          <text x="442" y="83" font-size="12.5" fill="#3a5a7c" font-style="italic" font-family="serif">ʊ</text>
+
+          <!-- /o oː/ close-mid back rounded -->
+          <circle cx="434" cy="128" r="5" fill="#3a5a7c"/>
+          <text x="438" y="122" font-size="12.5" fill="#3a5a7c" font-style="italic" font-family="serif">o · oː</text>
+
+          <!-- /ɔ/ open-mid back rounded -->
+          <circle cx="412" cy="205" r="5" fill="#3a5a7c"/>
+          <text x="416" y="199" font-size="12.5" fill="#3a5a7c" font-style="italic" font-family="serif">ɔ</text>
+
+          <!-- ── diphthong arrows ── -->
+          <!-- /aɪ/ from a→ɪ, curves up left side -->
+          <path d="M 184,265 Q 162,178 151,93" stroke="#c4896a" stroke-width="1.3" fill="none" stroke-dasharray="4,2" marker-end="url(#dip)"/>
+          <text x="142" y="185" font-size="10" fill="#c4896a" font-style="italic" font-family="serif">aɪ</text>
+
+          <!-- /aʊ/ from a→ʊ, curves below trapezoid then up right -->
+          <path d="M 191,270 Q 330,287 437,93" stroke="#c4896a" stroke-width="1.3" fill="none" stroke-dasharray="4,2" marker-end="url(#dip)"/>
+          <text x="320" y="297" font-size="10" fill="#c4896a" font-style="italic" font-family="serif">aʊ</text>
+
+          <!-- /ɔʏ/ from ɔ→ʏ, diagonal across -->
+          <path d="M 408,202 Q 292,148 177,92" stroke="#c4896a" stroke-width="1.3" fill="none" stroke-dasharray="4,2" marker-end="url(#dip)"/>
+          <text x="282" y="142" font-size="10" fill="#c4896a" font-style="italic" font-family="serif">ɔʏ</text>
+
+          <!-- ── legend ── -->
+          <line x1="8" y1="310" x2="522" y2="310" stroke="#d4c9bc" stroke-width="0.8"/>
+          <circle cx="76"  cy="322" r="4" fill="#1a1410"/>
+          <text x="83"  y="326" font-size="8.5" fill="#3d342a" font-family="sans-serif">前舌非円唇</text>
+          <circle cx="172" cy="322" r="4" fill="#8b4a2a"/>
+          <text x="179" y="326" font-size="8.5" fill="#3d342a" font-family="sans-serif">前舌円唇（ウムラウト）</text>
+          <circle cx="320" cy="322" r="4" fill="#3a5a7c"/>
+          <text x="327" y="326" font-size="8.5" fill="#3d342a" font-family="sans-serif">後舌円唇</text>
+          <circle cx="400" cy="322" r="4" fill="#7a6d62"/>
+          <text x="407" y="326" font-size="8.5" fill="#3d342a" font-family="sans-serif">中舌</text>
+        </svg>
+      </div>
+      <p class="chart-caption">二重母音の破線矢印：/aɪ/（ei）・/aʊ/（au）・/ɔʏ/（eu, äu）は各始点から終点の母音へ口を移動させる</p>
 
       <table class="ipa-table">
         <thead>
@@ -788,6 +998,189 @@
 
     <!-- ══════════════════════════════════════════════ 4. 子音 -->
     <div class="essay-header" id="consonants" style="margin-top:40px;">子音（Konsonanten）</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-0　調音位置と子音体系</div>
+      <p class="essay-body">子音は「どこで作るか（調音位置）」と「どのように作るか（調音様式）」の組み合わせで分類されます。下図は口腔・咽頭の矢状断面図（概略）で、①〜⑧が主な調音位置を示しています。各番号の詳細は図の下の凡例と、後続の各節を参照してください。</p>
+
+      <!-- ── articulatory cross-section diagram ── -->
+      <div class="chart-wrap">
+        <svg class="artic-diagram" viewBox="0 0 430 270" xmlns="http://www.w3.org/2000/svg">
+
+          <!-- Upper palate: lip → alveolar ridge → hard palate → soft palate → uvula → pharynx -->
+          <path d="M 48,145 L 64,124 L 82,116 Q 128,98 148,95 Q 192,76 215,74 Q 258,72 276,88 Q 290,104 293,122 L 375,122 L 375,240"
+                fill="none" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Lower jaw and tongue (filled shape) -->
+          <path d="M 48,155 L 64,136 L 82,130 Q 128,130 150,137 Q 196,146 240,142 Q 272,142 293,162 L 375,218 L 375,240 L 22,240 L 22,175 Q 35,162 48,155 Z"
+                fill="rgba(210,185,160,0.13)" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Tongue top surface (accent highlight) -->
+          <path d="M 82,131 Q 128,131 150,138 Q 196,147 240,143 Q 272,143 292,163"
+                fill="none" stroke="#c4896a" stroke-width="1.2" opacity="0.5"/>
+
+          <!-- Upper teeth -->
+          <rect x="69"  y="116" width="5" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="76"  y="116" width="5" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="83"  y="116" width="4" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <!-- Lower teeth -->
+          <rect x="69"  y="129" width="5" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="76"  y="129" width="5" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="83"  y="129" width="4" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+
+          <!-- Nose (simplified ellipse outline) -->
+          <ellipse cx="48" cy="103" rx="22" ry="30" fill="none" stroke="#b8ada4" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="28" y1="114" x2="28" y2="148" stroke="#b8ada4" stroke-width="1"/>
+          <line x1="68" y1="114" x2="68" y2="140" stroke="#b8ada4" stroke-width="1"/>
+
+          <!-- Structural labels (inside diagram) -->
+          <text x="200" y="65" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">硬口蓋</text>
+          <text x="264" y="64" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">軟口蓋</text>
+          <text x="298" y="95" font-size="7.5" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">口蓋垂</text>
+          <text x="188" y="168" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">舌</text>
+          <text x="408" y="182" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">咽頭</text>
+
+          <!-- Direction labels -->
+          <text x="48"  y="258" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">← 前方（口唇）</text>
+          <text x="360" y="258" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">後方（咽頭） →</text>
+
+          <!-- ── place-of-articulation markers ① – ⑧ ── -->
+
+          <!-- ① Bilabial: at lip junction -->
+          <circle cx="48"  cy="150" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="48"  y="154.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">①</text>
+
+          <!-- ② Labiodental: upper teeth / lower lip -->
+          <circle cx="78"  cy="114" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="78"  y="118.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">②</text>
+
+          <!-- ③ Alveolar: alveolar ridge -->
+          <circle cx="148" cy="93"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="148" y="97.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">③</text>
+
+          <!-- ④ Postalveolar: just behind alveolar -->
+          <circle cx="188" cy="76"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="188" y="80.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">④</text>
+
+          <!-- ⑤ Palatal: hard palate -->
+          <circle cx="218" cy="72"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="218" y="76.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑤</text>
+
+          <!-- ⑥ Velar: soft palate -->
+          <circle cx="262" cy="72"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="262" y="76.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑥</text>
+
+          <!-- ⑦ Uvular -->
+          <circle cx="292" cy="103" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="292" y="107.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑦</text>
+
+          <!-- ⑧ Glottal: in pharynx -->
+          <circle cx="375" cy="175" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="375" y="179.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑧</text>
+        </svg>
+      </div>
+
+      <!-- legend for place markers -->
+      <div class="artic-legend">
+        <div class="artic-legend-item"><span class="al-num">①</span>両唇音 Bilabial — /p b m/ 上下の唇で閉鎖</div>
+        <div class="artic-legend-item"><span class="al-num">②</span>唇歯音 Labiodental — /f v/ 上の歯と下唇の摩擦</div>
+        <div class="artic-legend-item"><span class="al-num">③</span>歯茎音 Alveolar — /t d n s z l ts/ 舌先と歯茎</div>
+        <div class="artic-legend-item"><span class="al-num">④</span>後部歯茎音 Postalveolar — /ʃ/ 歯茎直後の硬口蓋前部</div>
+        <div class="artic-legend-item"><span class="al-num">⑤</span>硬口蓋音 Palatal — /ç j/ 硬口蓋と舌背</div>
+        <div class="artic-legend-item"><span class="al-num">⑥</span>軟口蓋音 Velar — /k g ŋ x/ 軟口蓋と舌背後部</div>
+        <div class="artic-legend-item"><span class="al-num">⑦</span>口蓋垂音 Uvular — /ʁ/ 口蓋垂と舌根の摩擦・震え</div>
+        <div class="artic-legend-item"><span class="al-num">⑧</span>声門音 Glottal — /h/ 声帯間の摩擦（無声）</div>
+      </div>
+
+      <!-- consonant chart -->
+      <div class="essay-section-sub" style="margin-top:20px;">子音体系表</div>
+      <p class="essay-body">縦軸が調音様式、横軸が調音位置。<span style="font-family:'Crimson Pro',serif;font-style:italic;color:#1a1410;">黒 = 無声</span>、<span style="font-family:'Crimson Pro',serif;font-style:italic;color:#3a5a7c;">青 = 有声</span>。灰色セルはドイツ語に存在しない組み合わせ。</p>
+      <div class="cons-table-wrap">
+        <table class="cons-table">
+          <thead>
+            <tr>
+              <th style="text-align:left;min-width:100px;">調音様式</th>
+              <th>両唇<small>①</small></th>
+              <th>唇歯<small>②</small></th>
+              <th>歯茎<small>③</small></th>
+              <th>後部歯茎<small>④</small></th>
+              <th>硬口蓋<small>⑤</small></th>
+              <th>軟口蓋<small>⑥</small></th>
+              <th>口蓋垂<small>⑦</small></th>
+              <th>声門<small>⑧</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ct-manner">閉鎖音<small>Plosive</small></td>
+              <td class="ct-on"><span class="ct-pair"><span class="ct-vl">p</span><span class="ct-vd">b</span></span></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-pair"><span class="ct-vl">t</span><span class="ct-vd">d</span></span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-pair"><span class="ct-vl">k</span><span class="ct-vd">g</span></span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+            </tr>
+            <tr>
+              <td class="ct-manner">鼻音<small>Nasal</small></td>
+              <td class="ct-on"><span class="ct-vd">m</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-vd">n</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-vd">ŋ</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+            </tr>
+            <tr>
+              <td class="ct-manner">摩擦音<small>Fricative</small></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-pair"><span class="ct-vl">f</span><span class="ct-vd">v</span></span></td>
+              <td class="ct-on"><span class="ct-pair"><span class="ct-vl">s</span><span class="ct-vd">z</span></span></td>
+              <td class="ct-on"><span class="ct-vl">ʃ</span></td>
+              <td class="ct-on"><span class="ct-vl">ç</span></td>
+              <td class="ct-on"><span class="ct-vl">x</span></td>
+              <td class="ct-on"><span class="ct-vd">ʁ</span></td>
+              <td class="ct-on"><span class="ct-vl">h</span></td>
+            </tr>
+            <tr>
+              <td class="ct-manner">破擦音<small>Affricate</small></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-vl">ts</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+            </tr>
+            <tr>
+              <td class="ct-manner">側面音<small>Lateral</small></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-vd">l</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+            </tr>
+            <tr>
+              <td class="ct-manner">接近音<small>Approximant</small></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-on"><span class="ct-vd">j</span></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+              <td class="ct-off"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
     <div class="essay-section">
       <div class="essay-section-title">4-1　w と v の違い</div>
