@@ -363,7 +363,7 @@
   /* ── charts & diagrams ── */
   .chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 6px; }
   .vowel-chart { width: 100%; max-width: 530px; display: block; margin: 0 auto; }
-  .artic-diagram { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
+  .artic-diagram { width: 100%; max-width: 560px; display: block; margin: 0 auto; }
   .chart-caption {
     text-align: center;
     font-family: 'Noto Serif JP', serif;
@@ -959,111 +959,127 @@
 
     <div class="essay-section">
       <div class="essay-section-title">4-0　調音位置と子音体系</div>
-      <p class="essay-body">子音は「どこで作るか（調音位置）」と「どのように作るか（調音様式）」の組み合わせで分類されます。下図は口腔・咽頭の矢状断面図（概略）で、①〜⑧が主な調音位置を示しています。各番号の詳細は図の下の凡例と、後続の各節を参照してください。</p>
+      <p class="essay-body">子音は「どこで作るか（調音位置）」と「どのように作るか（調音様式）」の組み合わせで分類されます。下図は頭部右矢状断面で、口腔から咽頭・声門までを示しています。①〜⑧が主な調音位置です。各番号の詳細は図の下の凡例と、後続の各節を参照してください。</p>
 
       <!-- ── articulatory cross-section diagram ── -->
       <div class="chart-wrap">
-        <svg class="artic-diagram" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+        <svg class="artic-diagram" viewBox="0 0 560 500" xmlns="http://www.w3.org/2000/svg">
 
-          <!-- ── Head silhouette (right sagittal view, stylized) ── -->
-          <!-- Skull cap + forehead + nose bump + upper lip + chin + neck + back of head -->
-          <path d="M 68,310
-                   L 68,260 Q 55,240 50,215 Q 44,185 56,168
-                   L 56,155 Q 66,140 72,128
-                   Q 65,108 66,85
-                   Q 68,45 100,22 Q 135,4 185,4
-                   Q 260,4 315,30 Q 360,55 378,110
-                   Q 392,160 385,220 Q 378,270 355,295
-                   Q 330,315 295,318 L 68,310 Z"
-                fill="none" stroke="#b0a898" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- ── Outer head/face profile (right sagittal, facing left) ── -->
+          <path d="M 88,165
+                   Q 72,142 69,118 Q 66,92 80,70
+                   Q 95,48 130,34 Q 172,16 244,8
+                   Q 350,0 426,32 Q 480,60 500,140
+                   Q 514,218 508,330 Q 502,408 486,450
+                   L 486,500"
+                fill="none" stroke="#1a1410" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Neck right edge (stylized) -->
-          <line x1="355" y1="295" x2="355" y2="340" stroke="#b0a898" stroke-width="2"/>
-          <line x1="68"  y1="310" x2="68"  y2="340" stroke="#b0a898" stroke-width="2"/>
+          <!-- Nose bump -->
+          <path d="M 88,165
+                   Q 72,158 64,142 Q 56,124 64,106
+                   Q 72,90 84,82"
+                fill="none" stroke="#1a1410" stroke-width="2.5" stroke-linecap="round"/>
 
-          <!-- Eye (simple ellipse to confirm head orientation) -->
-          <ellipse cx="118" cy="60" rx="16" ry="10" fill="none" stroke="#b0a898" stroke-width="1.4"/>
-          <circle  cx="118" cy="60" r="5" fill="#d8d0c8" opacity="0.6"/>
+          <!-- Chin / lower jaw / neck left wall -->
+          <path d="M 88,182
+                   Q 82,198 80,218 Q 78,240 86,260
+                   Q 94,278 118,286 L 118,500"
+                fill="none" stroke="#1a1410" stroke-width="2.5" stroke-linecap="round"/>
 
-          <!-- Title inside diagram -->
-          <text x="248" y="22" font-size="8" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">頭部矢状断面（右半面）</text>
+          <!-- Upper palate: lip → alveolar ridge → hard palate → soft palate → uvula -->
+          <path d="M 108,175
+                   L 128,162 L 150,152
+                   Q 196,134 238,128 Q 305,120 353,126
+                   Q 393,134 411,158 Q 422,178 420,208"
+                fill="none" stroke="#1a1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- ── Oral cavity internal structures ── -->
+          <!-- Tongue and lower jaw (large closed body, lightly filled) -->
+          <path d="M 150,200
+                   Q 198,186 244,182 Q 306,180 356,192
+                   Q 396,208 414,245 Q 424,280 421,322
+                   Q 420,370 424,415 L 428,500
+                   L 118,500 L 118,286
+                   Q 122,262 132,242 Q 142,220 150,205 Z"
+                fill="rgba(215,190,162,0.18)" stroke="#1a1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Upper palate: lip → alveolar ridge → hard palate → soft palate → uvula → pharynx -->
-          <path d="M 80,175 L 96,153 L 116,145
-                   Q 162,127 182,124 Q 226,105 250,103
-                   Q 293,101 312,117 Q 326,133 329,152
-                   L 355,152 L 355,295"
-                fill="none" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Lower jaw and tongue (filled shape) -->
-          <path d="M 80,185 L 96,165 L 116,160
-                   Q 162,160 184,167 Q 230,176 274,172
-                   Q 306,172 329,192
-                   L 355,250 L 355,318 L 68,310 L 68,200
-                   Q 74,190 80,185 Z"
-                fill="rgba(210,185,160,0.13)" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Tongue top surface highlight -->
-          <path d="M 116,161 Q 162,161 184,168 Q 230,177 274,173 Q 306,173 328,193"
+          <!-- Tongue upper surface highlight -->
+          <path d="M 154,198
+                   Q 200,186 248,182 Q 308,181 356,193
+                   Q 394,210 412,245"
                 fill="none" stroke="#c4896a" stroke-width="1.2" opacity="0.5"/>
 
-          <!-- Upper teeth -->
-          <rect x="101" y="145" width="5" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="108" y="145" width="5" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="115" y="145" width="4" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <!-- Lower teeth -->
-          <rect x="101" y="159" width="5" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="108" y="159" width="5" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="115" y="159" width="4" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <!-- Pharynx right wall (back of throat going down) -->
+          <path d="M 486,450
+                   Q 474,400 470,348 Q 466,298 470,252
+                   Q 474,220 480,198 Q 483,175 486,152"
+                fill="none" stroke="#1a1410" stroke-width="2" stroke-linecap="round"/>
 
-          <!-- Structural labels -->
-          <text x="234" y="94"  font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">硬口蓋</text>
-          <text x="298" y="93"  font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">軟口蓋</text>
-          <text x="334" y="124" font-size="7.5" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">口蓋垂</text>
-          <text x="222" y="198" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">舌</text>
-          <text x="374" y="220" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">咽頭</text>
+          <!-- Epiglottis -->
+          <path d="M 421,378 Q 440,386 447,408 Q 452,430 445,448"
+                fill="none" stroke="#1a1410" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Vocal folds (声門) -->
+          <line x1="445" y1="462" x2="474" y2="462" stroke="#1a1410" stroke-width="2.5"/>
+          <line x1="445" y1="476" x2="474" y2="476" stroke="#1a1410" stroke-width="2.5"/>
+
+          <!-- Upper teeth -->
+          <rect x="130" y="154" width="6" height="14" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+          <rect x="138" y="154" width="6" height="14" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+          <rect x="146" y="154" width="5" height="14" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+          <!-- Lower teeth -->
+          <rect x="130" y="194" width="6" height="10" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+          <rect x="138" y="194" width="6" height="10" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+          <rect x="146" y="194" width="5" height="10" fill="#f5f0e8" stroke="#aaa" stroke-width="0.8" rx="0.5"/>
+
+          <!-- Structural labels (light gray) -->
+          <text x="240" y="118" font-size="8" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">硬口蓋</text>
+          <text x="356" y="112" font-size="8" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">軟口蓋</text>
+          <text x="430" y="168" font-size="8" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">口蓋垂</text>
+          <text x="272" y="262" font-size="8" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">舌</text>
+          <text x="494" y="310" font-size="8" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">咽頭</text>
+          <text x="455" y="410" font-size="8" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">咽頭蓋</text>
+          <text x="480" y="472" font-size="8" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">声門</text>
 
           <!-- Direction labels -->
-          <text x="90"  y="330" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">← 前方（口唇）</text>
-          <text x="320" y="330" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">後方（咽頭） →</text>
+          <text x="88"  y="492" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">← 前方（口唇）</text>
+          <text x="420" y="492" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">後方（咽頭） →</text>
 
-          <!-- ── Place-of-articulation markers ① – ⑧ ── -->
+          <!-- ── Place markers ①–⑧ ── -->
 
           <!-- ① Bilabial -->
-          <circle cx="80"  cy="180" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="80"  y="184.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">①</text>
+          <circle cx="88"  cy="174" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="88"  y="178.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">①</text>
 
           <!-- ② Labiodental -->
-          <circle cx="110" cy="143" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="110" y="147.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">②</text>
+          <circle cx="130" cy="152" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="130" y="156.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">②</text>
 
           <!-- ③ Alveolar -->
-          <circle cx="182" cy="122" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="182" y="126.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">③</text>
+          <circle cx="166" cy="140" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="166" y="144.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">③</text>
 
           <!-- ④ Postalveolar -->
-          <circle cx="222" cy="105" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="222" y="109.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">④</text>
+          <circle cx="206" cy="128" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="206" y="132.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">④</text>
 
-          <!-- ⑤ Palatal -->
-          <circle cx="252" cy="101" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="252" y="105.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑤</text>
+          <!-- ⑤ Palatal (hard palate) -->
+          <circle cx="254" cy="120" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="254" y="124.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑤</text>
 
-          <!-- ⑥ Velar -->
-          <circle cx="296" cy="101" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="296" y="105.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑥</text>
+          <!-- ⑥ Velar (soft palate) -->
+          <circle cx="328" cy="114" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="328" y="118.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑥</text>
 
           <!-- ⑦ Uvular -->
-          <circle cx="328" cy="132" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="328" y="136.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑦</text>
+          <circle cx="409" cy="153" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="409" y="157.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑦</text>
 
-          <!-- ⑧ Glottal -->
-          <circle cx="355" cy="208" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="355" y="212.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑧</text>
+          <!-- ⑧ Glottal (vocal folds) -->
+          <circle cx="456" cy="466" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="456" y="470.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑧</text>
         </svg>
       </div>
+      <p class="chart-caption">頭部矢状断面（右半面）— 口腔・咽頭の調音位置①〜⑧を示す。⑧声門は咽頭蓋の下の声帯位置。</p>
 
       <!-- legend for place markers -->
       <div class="artic-legend">
