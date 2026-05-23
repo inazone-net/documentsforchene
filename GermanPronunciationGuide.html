@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドイツ語発音ガイド — 日本語話者のための合唱テキスト発音解説</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d342a;
+    --ink-light: #7a6d62;
+    --ink-faint: #b8ada4;
+    --accent: #8b4a2a;
+    --accent-soft: #c4896a;
+    --paper: #f5f0e8;
+    --paper-warm: #ede6d8;
+    --rule: #d4c9bc;
+    --blue-gloss: #3a5a7c;
+    --blue-muted: #6a8aac;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(180,160,140,0.07) 27px,
+        rgba(180,160,140,0.07) 28px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  .piece-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--rule);
+    position: relative;
+  }
+  .piece-title::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--accent-soft);
+    margin-top: 10px;
+  }
+  .piece-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 28px;
+    padding: 6px 20px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-light);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .print-btn:hover { border-color: var(--accent-soft); color: var(--accent); }
+
+  /* ── essay base (shared with other pages) ── */
+  .essay {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 2px solid var(--rule);
+  }
+  .essay-header {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .essay-section {
+    margin-bottom: 36px;
+  }
+  .essay-section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .essay-section-sub {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink-mid);
+    margin: 18px 0 7px;
+  }
+  .essay-body {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.95;
+  }
+  .essay-body + .essay-body { margin-top: 10px; }
+
+  /* ── table of contents ── */
+  .toc {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 0;
+  }
+  .toc-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .toc-list {
+    list-style: none;
+    columns: 2;
+    column-gap: 32px;
+  }
+  .toc-list li {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    break-inside: avoid;
+  }
+  .toc-list li a {
+    color: var(--blue-gloss);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--blue-muted);
+    transition: color 0.15s;
+  }
+  .toc-list li a:hover { color: var(--accent); }
+  .toc-num {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-right: 4px;
+  }
+
+  /* ── rule box ── */
+  .rule-box {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent-soft);
+    padding: 13px 18px;
+    margin: 14px 0 20px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 2.0;
+  }
+  .rule-box strong {
+    font-weight: 500;
+    color: var(--accent);
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  /* ── IPA tables ── */
+  .ipa-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px;
+    font-size: 12.5px;
+  }
+  .ipa-table th {
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-weight: 500;
+    padding: 5px 9px 7px;
+    border-bottom: 1.5px solid var(--rule);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .ipa-table td {
+    padding: 8px 9px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(212,201,188,0.45);
+    line-height: 1.55;
+  }
+  .ipa-table tr:last-child td { border-bottom: none; }
+  .ipa-table tr:hover td { background: rgba(139,74,42,0.025); }
+
+  .td-sym {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink-mid);
+    white-space: nowrap;
+    width: 72px;
+  }
+  .td-spell {
+    font-family: 'EB Garamond', serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    width: 90px;
+  }
+  .td-kana {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--blue-gloss);
+    width: 110px;
+  }
+  .td-note {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+  }
+  .td-note .ex {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .td-note .ex mark {
+    background: rgba(139,74,42,0.10);
+    color: var(--accent);
+    padding: 0 1px;
+    font-style: normal;
+    border-radius: 1px;
+  }
+
+  /* ── checklist table ── */
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 8px;
+    font-size: 12.5px;
+  }
+  .check-table th {
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-weight: 500;
+    padding: 5px 9px 7px;
+    border-bottom: 1.5px solid var(--rule);
+    text-align: left;
+  }
+  .check-table td {
+    padding: 7px 9px;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(212,201,188,0.45);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+  .check-table tr:last-child td { border-bottom: none; }
+  .check-table .cd-char {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 70px;
+  }
+  .check-table .cd-wrong {
+    color: #9a4a3a;
+    text-decoration: line-through;
+    font-size: 12px;
+  }
+  .check-table .cd-right {
+    color: var(--blue-gloss);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .check-table .cd-ex {
+    font-family: 'EB Garamond', serif;
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  /* ── piece note list ── */
+  .piece-note {
+    list-style: none;
+    margin: 8px 0 0 0;
+    padding: 0;
+  }
+  .piece-note li {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px solid rgba(212,201,188,0.35);
+  }
+  .piece-note li:last-child { border-bottom: none; }
+  .piece-note li::before {
+    content: '·';
+    position: absolute;
+    left: 4px;
+    color: var(--accent-soft);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .piece-note .pn-word {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  .piece-note .pn-ipa {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-right: 8px;
+  }
+
+  /* ── IPA intro symbols ── */
+  .ipa-symbol-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(212,201,188,0.4);
+  }
+  .ipa-symbol-row:last-child { border-bottom: none; }
+  .ips-mark {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-mid);
+    min-width: 36px;
+  }
+  .ips-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    min-width: 120px;
+  }
+  .ips-desc {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  /* ── print ── */
+  @media print {
+    :root {
+      --ink: #000; --ink-mid: #000; --ink-light: #000; --ink-faint: #000;
+      --accent: #000; --accent-soft: #000; --rule: #000;
+      --blue-gloss: #000; --blue-muted: #000;
+    }
+    @page { size: A4 portrait; margin: 10mm 13mm 10mm 13mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: white !important; }
+    body::before { display: none; }
+    .print-btn { display: none; }
+    .page { max-width: 100%; padding: 0; }
+    .piece-title { font-size: 20px; }
+    .essay-section { margin-bottom: 5mm; }
+    .essay-section-title { font-size: 13px; }
+    .essay-section-sub { font-size: 11px; margin: 3mm 0 2mm; }
+    .essay-body { font-size: 8.5px; line-height: 1.7; }
+    .ipa-table, .check-table { font-size: 8px; }
+    .ipa-table th, .check-table th { font-size: 7px; padding: 2px 4px 3px; }
+    .ipa-table td, .check-table td { padding: 3px 4px; }
+    .td-sym { font-size: 10px; }
+    .td-spell { font-size: 10px; }
+    .td-kana { font-size: 8px; }
+    .td-note { font-size: 8px; }
+    .td-note .ex { font-size: 9px; }
+    .rule-box { font-size: 8px; padding: 4px 8px; margin: 3mm 0; }
+    .toc { display: none; }
+    .piece-note li { font-size: 8px; line-height: 1.6; padding: 2px 0 2px 10px; }
+    .piece-note .pn-word { font-size: 10px; }
+  }
+
+  /* ── mobile ── */
+  @media (max-width: 600px) {
+    .page { padding: 32px 20px 48px; }
+    .piece-title { font-size: 22px; }
+    .toc-list { columns: 1; }
+    .ipa-table, .check-table { font-size: 11px; }
+    .td-kana { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <button class="print-btn" onclick="window.print()">印刷 / A4 で保存</button>
+
+  <div class="piece-title">ドイツ語発音ガイド</div>
+  <div class="piece-subtitle">日本語話者のための合唱テキスト発音解説 · IPA（国際音声記号）対応版</div>
+
+  <div class="toc">
+    <div class="toc-title">目次</div>
+    <ul class="toc-list">
+      <li><span class="toc-num">1.</span><a href="#intro">はじめに</a></li>
+      <li><span class="toc-num">2.</span><a href="#ipa">IPAとは</a></li>
+      <li><span class="toc-num">3.</span><a href="#vowels">母音（Vokale）</a></li>
+      <li><span class="toc-num">4.</span><a href="#consonants">子音（Konsonanten）</a></li>
+      <li><span class="toc-num">5.</span><a href="#stress">アクセントと音節の長さ</a></li>
+      <li><span class="toc-num">6.</span><a href="#pieces">曲別ポイント解説</a></li>
+      <li><span class="toc-num">7.</span><a href="#checklist">よくある間違いチェックリスト</a></li>
+    </ul>
+  </div>
+
+  <div class="essay">
+
+    <!-- ══════════════════════════════════════════════ 1. はじめに -->
+    <div class="essay-header" id="intro">はじめに</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">このガイドについて</div>
+      <p class="essay-body">このガイドは、ドイツ語の発音をはじめて学ぶ日本語話者の合唱団員を対象に、対訳資料に付記されているIPA（国際音声記号）の読み方と実際の発音の仕方を解説するものです。ドイツ語は綴りと発音の対応が比較的規則的ですが、日本語にない音も多く、また同じ文字でも文脈によって音が変わるケースがあります。</p>
+      <p class="essay-body">各対訳資料では、すべての単語にIPA表記が付されています。本ガイドを一度通読しておくことで、対訳資料上のIPA記号を読み解き、自分で発音を確認できるようになることを目標としています。</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">対象テキスト</div>
+      <p class="essay-body">本ガイドで取り上げる例語はすべて、以下の4曲の歌詞から引用しています。</p>
+      <div class="rule-box">
+        <strong>Freunde, Wasser machet stumm</strong> — ドイツ語飲み歌（18〜19世紀）<br>
+        <strong>Lobet den Herrn, alle Heiden</strong> — Brahms, Op. 51（詩篇117篇）<br>
+        <strong>Die Wasserfee, Op. 21</strong> — Marschner 作曲 / Eichendorff 詩<br>
+        <strong>Nachtwache II, Op. 104 No. 2</strong> — Brahms 作曲 / Rückert 詩
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 2. IPAとは -->
+    <div class="essay-header" id="ipa" style="margin-top:40px;">IPA（国際音声記号）とは</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">IPAの基本</div>
+      <p class="essay-body">IPA（International Phonetic Alphabet）は、世界中のあらゆる言語の音を統一的に表記するために設計された記号体系です。ドイツ語辞典や楽譜のコーチングノートでも広く使われています。対訳資料では各単語のIPA表記を <em>/ˈvasɐ/</em> のようにスラッシュで囲んで表示しています。</p>
+      <p class="essay-body">IPAの最大の利点は、「綴り（スペリング）に頼らず音そのものを示せる」点にあります。たとえば <em>v</em> という文字はドイツ語では /f/ と発音されますが（<em>Völker /ˈfœlkɐ/</em>）、IPAを使えばその違いが即座に分かります。</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">よく使われる補助記号</div>
+      <div class="ipa-symbol-row">
+        <span class="ips-mark">ˈ</span>
+        <span class="ips-label">第一強勢（主アクセント）</span>
+        <span class="ips-desc">直後の音節に主アクセントがある。例：/ˈvasɐ/（Wasser）の最初の音節 /vas/ が強い。</span>
+      </div>
+      <div class="ipa-symbol-row">
+        <span class="ips-mark">ˌ</span>
+        <span class="ips-label">第二強勢（副アクセント）</span>
+        <span class="ips-desc">複合語などで第二の強い音節に置く。主アクセントより弱い。</span>
+      </div>
+      <div class="ipa-symbol-row">
+        <span class="ips-mark">ː</span>
+        <span class="ips-label">長音符</span>
+        <span class="ips-desc">直前の母音が長い（伸ばす）ことを示す。例：/zeː/（See）は「ゼー」。</span>
+      </div>
+      <div class="ipa-symbol-row">
+        <span class="ips-mark">͡</span>
+        <span class="ips-label">結合記号</span>
+        <span class="ips-desc">二つの記号が一つの音（破擦音など）を成すことを示す。例：/ts/（z）。</span>
+      </div>
+      <div class="ipa-symbol-row">
+        <span class="ips-mark">̯</span>
+        <span class="ips-label">非音節的</span>
+        <span class="ips-desc">記号の下に付き、その音が音節の核とならないことを示す。例：/ɐ̯/（vocalic r）。</span>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 3. 母音 -->
+    <div class="essay-header" id="vowels" style="margin-top:40px;">母音（Vokale）</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">3-1　基本単母音の長短ペア</div>
+      <p class="essay-body">ドイツ語の母音は、長母音と短母音が音韻的に区別されます。長母音（ː付き）はより「緊張した（tense）」音で、短母音は比較的「弛緩した（lax）」開口度の大きい音になります。日本語も長音・短音の区別はありますが、ドイツ語では同時に音質（口の開き方・舌の位置）も変わる点が異なります。</p>
+
+      <table class="ipa-table">
+        <thead>
+          <tr>
+            <th>IPA記号</th>
+            <th>主な綴り</th>
+            <th>カタカナ目安</th>
+            <th>テキスト例・解説</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/aː/</td>
+            <td class="td-spell">a, ah, aa</td>
+            <td class="td-kana">「アー」</td>
+            <td class="td-note">
+              <span class="ex">W<mark>a</mark>sser /ˈv<mark>a</mark>sɐ/、n<mark>ah</mark> /n<mark>aː</mark>/</span>
+              口を大きく縦に開く。日本語の「ア」より明るい前寄りの音。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/a/</td>
+            <td class="td-spell">a（短）</td>
+            <td class="td-kana">「ア」（短）</td>
+            <td class="td-note">
+              <span class="ex">m<mark>a</mark>chet /ˈm<mark>a</mark>xət/、<mark>a</mark>n /<mark>a</mark>n/</span>
+              長母音より僅かに中舌寄り・短い。実用上は日本語の「ア」に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/eː/</td>
+            <td class="td-spell">e, ee, eh</td>
+            <td class="td-kana">「エー」（口角引く）</td>
+            <td class="td-note">
+              <span class="ex">S<mark>ee</mark> /z<mark>eː</mark>/、l<mark>eh</mark>ren /ˈl<mark>eː</mark>ʁən/</span>
+              日本語の「エ」より口角を横に引き、より閉じた位置で発音する。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɛ/</td>
+            <td class="td-spell">e（短）, ä</td>
+            <td class="td-kana">「エ」（口を開く）</td>
+            <td class="td-note">
+              <span class="ex">w<mark>e</mark>nn /v<mark>ɛ</mark>n/、H<mark>e</mark>rz /h<mark>ɛ</mark>ʁts/、W<mark>ä</mark>chters /ˈv<mark>ɛ</mark>çtɐs/</span>
+              /eː/ より口を開いた「エ」。英語 <em>bed</em> の母音に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/iː/</td>
+            <td class="td-spell">ie, ih, i（長）</td>
+            <td class="td-kana">「イー」（緊張）</td>
+            <td class="td-note">
+              <span class="ex">d<mark>ie</mark>ses /ˈd<mark>iː</mark>zəs/、<mark>ih</mark>n /<mark>iː</mark>n/</span>
+              日本語の「イ」よりさらに口角を引き、舌を上げた緊張した音。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɪ/</td>
+            <td class="td-spell">i（短）</td>
+            <td class="td-kana">「イ」（緩んだ）</td>
+            <td class="td-note">
+              <span class="ex">s<mark>i</mark>nd /z<mark>ɪ</mark>nt/、F<mark>i</mark>schen /ˈf<mark>ɪ</mark>ʃən/</span>
+              /iː/ より中舌・低位寄りで弛緩した「イ」。「エ」と「イ」の中間に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/oː/</td>
+            <td class="td-spell">o, oh, oo</td>
+            <td class="td-kana">「オー」（唇丸める）</td>
+            <td class="td-note">
+              <span class="ex">getr<mark>o</mark>st /ɡəˈtʁ<mark>oː</mark>st/、z<mark>o</mark>g /ts<mark>oː</mark>k/、L<mark>o</mark>bet /ˈl<mark>oː</mark>bət/</span>
+              日本語の「オ」より唇をしっかり丸め、より奥まった音。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɔ/</td>
+            <td class="td-spell">o（短）</td>
+            <td class="td-kana">「オ」（口を開く）</td>
+            <td class="td-note">
+              <span class="ex">d<mark>o</mark>ch /d<mark>ɔ</mark>x/、H<mark>o</mark>rn /h<mark>ɔ</mark>ʁn/</span>
+              /oː/ より口を開いた「オ」。英語 <em>thought</em> の母音に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/uː/</td>
+            <td class="td-spell">u, uh</td>
+            <td class="td-kana">「ウー」（唇丸める）</td>
+            <td class="td-note">
+              <span class="ex">d<mark>u</mark> /d<mark>uː</mark>/、R<mark>u</mark>hn /ʁ<mark>uː</mark>n/</span>
+              日本語の「ウ」より唇を強く丸め、奥まった音。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ʊ/</td>
+            <td class="td-spell">u（短）</td>
+            <td class="td-kana">「ウ」（緩んだ）</td>
+            <td class="td-note">
+              <span class="ex">st<mark>u</mark>mm /ʃt<mark>ʊ</mark>m/、<mark>u</mark>nd /<mark>ʊ</mark>nt/</span>
+              /uː/ より口が開いた弛緩した「ウ」。「ウ」と「オ」の中間感がある。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">3-2　ウムラウト（変母音）</div>
+      <p class="essay-body">ウムラウト（ü・ö・ä）は日本語にない母音です。コツは「唇の形（前の母音）」と「舌の位置（別の母音）」を同時に実現することです。たとえば ü は「ウ」の唇の丸めを保ちながら、舌を「イ」の位置に持ってきて発音します。</p>
+
+      <table class="ipa-table">
+        <thead>
+          <tr>
+            <th>IPA記号</th>
+            <th>綴り</th>
+            <th>カタカナ目安</th>
+            <th>テキスト例・解説</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/yː/</td>
+            <td class="td-spell">ü, üh（長）</td>
+            <td class="td-kana">唇を「ウ」、舌を「イ」</td>
+            <td class="td-note">
+              <span class="ex"><mark>ü</mark>ber /ˈ<mark>yː</mark>bɐ/、f<mark>ür</mark> /f<mark>yː</mark>ɐ̯/、dr<mark>ü</mark>ben /ˈdʁ<mark>yː</mark>bən/</span>
+              まず「イー」と言いながら唇を丸めていく練習が効果的。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ʏ/</td>
+            <td class="td-spell">ü（短）</td>
+            <td class="td-kana">短い ü</td>
+            <td class="td-note">
+              <span class="ex">fl<mark>ü</mark>sternden /ˈfl<mark>ʏ</mark>stɐndən/、h<mark>ü</mark>lle /ˈh<mark>ʏ</mark>lə/、Br<mark>ü</mark>ste /ˈbʁ<mark>ʏ</mark>stə/</span>
+              /yː/ より弛緩した短い版。「ウ」と「イ」の中間をさらに中央に寄せた音。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/øː/</td>
+            <td class="td-spell">ö, öh（長）</td>
+            <td class="td-kana">唇を「オ」、舌を「エ」</td>
+            <td class="td-note">
+              <span class="ex">h<mark>ö</mark>ren /ˈh<mark>øː</mark>ʁən/、M<mark>ö</mark>wen /ˈm<mark>øː</mark>vən/</span>
+              「エー」と発音しながら唇を丸めていく。フランス語の <em>feu</em> に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/œ/</td>
+            <td class="td-spell">ö（短）</td>
+            <td class="td-kana">短い ö</td>
+            <td class="td-note">
+              <span class="ex">V<mark>ö</mark>lker /ˈf<mark>œ</mark>lkɐ/、L<mark>ö</mark>sche /ˈl<mark>œ</mark>ʃə/、H<mark>ö</mark>rst /h<mark>œ</mark>ːɐ̯st/</span>
+              /øː/ より口を開いた短い版。英語 <em>bird</em> の母音に近い。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɛ/</td>
+            <td class="td-spell">ä（短・長）</td>
+            <td class="td-kana">「エ」（開口）</td>
+            <td class="td-note">
+              <span class="ex">W<mark>ä</mark>chters /ˈv<mark>ɛ</mark>çtɐs/、D<mark>ä</mark>mmerung /ˈd<mark>ɛ</mark>mərʊŋ/</span>
+              ä は通常の /ɛ/ と同音。「エ」よりも口を縦に開く意識で。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">3-3　シュワーと vocalic r</div>
+      <p class="essay-body">ドイツ語の非強勢音節にはしばしば「弱化した母音」が現れます。とくに語末の <em>-e</em> と <em>-er</em> の扱いは日本語話者が間違えやすい部分です。歌唱では過度に省略せず、軽く添える程度に発音するのが基本です。</p>
+
+      <table class="ipa-table">
+        <thead>
+          <tr>
+            <th>IPA記号</th>
+            <th>綴り</th>
+            <th>カタカナ目安</th>
+            <th>テキスト例・解説</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/ə/</td>
+            <td class="td-spell">-e（非強勢）</td>
+            <td class="td-kana">曖昧な「ウ」</td>
+            <td class="td-note">
+              <span class="ex">Freund<mark>e</mark> /ˈfʁɔʏnd<mark>ə</mark>/、Wein<mark>e</mark> /ˈvaɪn<mark>ə</mark>/、Lamp<mark>e</mark> /ˈlamp<mark>ə</mark>/</span>
+              口の中央で力を抜いて出す短い「ア」。英語の <em>the</em> の「ə」と同じ。歌では「エ」に近くなる場合もある。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɐ/</td>
+            <td class="td-spell">-er（語末・接尾）</td>
+            <td class="td-kana">短い「ア」</td>
+            <td class="td-note">
+              <span class="ex">Wass<mark>er</mark> /ˈvas<mark>ɐ</mark>/、Völk<mark>er</mark> /ˈfœlk<mark>ɐ</mark>/、Wächt<mark>ers</mark> /ˈvɛçt<mark>ɐ</mark>s/</span>
+              語末の -er は /r/ を発音せず、短い「ア」になる。「ワッサル」ではなく「ワッサ」。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɐ̯/</td>
+            <td class="td-spell">r（長母音の後）</td>
+            <td class="td-kana">半母音的「ア」</td>
+            <td class="td-note">
+              <span class="ex">f<mark>ür</mark> /fyː<mark>ɐ̯</mark>/、w<mark>ir</mark> /viː<mark>ɐ̯</mark>/、keh<mark>rt</mark> /keː<mark>ɐ̯</mark>t/</span>
+              長母音の後の r は音節核にならない弱い「ア」。/ɐ/ より短く添える感覚。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">3-4　二重母音（Diphthonge）</div>
+      <p class="essay-body">ドイツ語の二重母音は、一つの音節の中で二つの母音が滑らかに続くものです。最初の母音から次の母音へ滑らかに移動し、日本語の「アイ」「アウ」「オイ」に対応しますが、一音節として読む（切らない）点が重要です。</p>
+
+      <table class="ipa-table">
+        <thead>
+          <tr>
+            <th>IPA記号</th>
+            <th>綴り</th>
+            <th>カタカナ目安</th>
+            <th>テキスト例・解説</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/aɪ/</td>
+            <td class="td-spell">ei, ai</td>
+            <td class="td-kana">「アイ」（一音節）</td>
+            <td class="td-note">
+              <span class="ex">W<mark>ei</mark>ne /ˈv<mark>aɪ</mark>nə/、Rh<mark>ei</mark>nw<mark>ei</mark>n /ˈʁ<mark>aɪ</mark>nv<mark>aɪ</mark>n/、Wahr<mark>h</mark>eit /ˈvaːɐh<mark>aɪ</mark>t/</span>
+              「ア」から「イ」へ滑らかに移行。切ると「ア＋イ」の二音節になってしまうので注意。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/aʊ/</td>
+            <td class="td-spell">au</td>
+            <td class="td-kana">「アウ」（一音節）</td>
+            <td class="td-note">
+              <span class="ex">h<mark>au</mark>chen /ˈh<mark>aʊ</mark>xən/、<mark>au</mark>s /<mark>aʊ</mark>s/、r<mark>au</mark>schen /ˈʁ<mark>aʊ</mark>ʃən/</span>
+              「ア」から唇を丸めながら「ウ」へ。
+            </td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɔʏ/</td>
+            <td class="td-spell">eu, äu</td>
+            <td class="td-kana">「オイ」（唇丸め）</td>
+            <td class="td-note">
+              <span class="ex">Fr<mark>eu</mark>nde /ˈfʁ<mark>ɔʏ</mark>ndə/、f<mark>eu</mark>chte /ˈf<mark>ɔʏ</mark>çtə/</span>
+              /ɔ/（開いた「オ」）から /ʏ/（弛緩した ü）へ。唇を丸めたまま移行するのがポイント。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 4. 子音 -->
+    <div class="essay-header" id="consonants" style="margin-top:40px;">子音（Konsonanten）</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-1　w と v の違い</div>
+      <p class="essay-body">英語話者が犯しやすい間違いと逆に、日本語話者は <em>w</em> を「ワ行」と読みがちです。しかしドイツ語の <em>w</em> は英語の <em>v</em> に相当する有声唇歯摩擦音 /v/（上の歯を下唇に当てて出す音）です。一方 <em>v</em> は多くの場合 /f/（無声）で発音されます。</p>
+
+      <div class="rule-box">
+        <strong>w</strong> → /v/（有声）　上の歯を下唇に軽く当てる。「ヴ」に近いが、日本語の「バ行」とも異なる。<br>
+        <strong>v</strong> → /f/（無声）　ゲルマン系語彙ではほぼ /f/。「フ」と読んでよい。
+      </div>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>綴り</th><th>IPA</th><th>テキスト例</th><th>解説</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-spell">w</td>
+            <td class="td-sym">/v/</td>
+            <td class="td-note"><span class="ex"><mark>W</mark>asser /ˈ<mark>v</mark>asɐ/、<mark>W</mark>eine /ˈ<mark>v</mark>aɪnə/、<mark>w</mark>enn /<mark>v</mark>ɛn/、<mark>W</mark>ächters /ˈ<mark>v</mark>ɛçtɐs/</span></td>
+            <td class="td-note">常に /v/。「ワ行」と読まない。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">v</td>
+            <td class="td-sym">/f/</td>
+            <td class="td-note"><span class="ex"><mark>V</mark>ölker /ˈ<mark>f</mark>œlkɐ/、<mark>v</mark>on /<mark>f</mark>ɔn/、<mark>ver</mark>lorne /f<mark>ɛɐ̯</mark>ˈlɔʁnə/</span></td>
+            <td class="td-note">ゲルマン系語彙では /f/。外来語（Vase 等）では /v/。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-2　ch の二通りの発音</div>
+      <p class="essay-body"><em>ch</em> はドイツ語で最も重要な発音の分岐点です。直前の音によって二つの摩擦音のどちらかになります。どちらも日本語には存在しない音ですが、コツをつかめば区別できます。</p>
+
+      <div class="rule-box">
+        <strong>規則 1：/x/（後舌摩擦音、「後暗 ch」）</strong><br>
+        直前が <em>a, o, u, au</em> のとき → 喉の奥を狭めて出す「ハ」。「カ」と「ハ」の中間のような音。<br><br>
+        <strong>規則 2：/ç/（前舌摩擦音、「前明 ch」）</strong><br>
+        直前が <em>e, i, ä, ö, ü, ei, eu</em>、または子音の後・語頭 → 舌の前方を上顎に近づけて出す「ヒャ」に近い音。<br><br>
+        <strong>補足：-ig 語尾</strong> → 舞台発音（Hochsprache）では /ɪç/ と発音する（例：Ewigkeit の -ig- = /ɪç/）。
+      </div>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>IPA</th><th>前接音</th><th>テキスト例</th><th>発音の仕方</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/x/</td>
+            <td class="td-spell">a, o, u, au の後</td>
+            <td class="td-note">
+              <span class="ex">do<mark>ch</mark> /dɔ<mark>x</mark>/、ma<mark>ch</mark>et /ˈma<mark>x</mark>ət/、hau<mark>ch</mark>en /ˈhaʊ<mark>x</mark>ən/</span>
+            </td>
+            <td class="td-note">軟口蓋（喉の入り口）を狭めて息を押し出す。スコットランド語 <em>loch</em> の最後の音。</td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ç/</td>
+            <td class="td-spell">e, i, ä, ö, ü, 子音の後</td>
+            <td class="td-note">
+              <span class="ex">ni<mark>ch</mark>t /nɪ<mark>ç</mark>t/、si<mark>ch</mark>'s /zɪ<mark>ç</mark>s/、Wä<mark>ch</mark>ters /ˈvɛ<mark>ç</mark>tɐs/、feu<mark>ch</mark>te /ˈfɔʏ<mark>ç</mark>tə/、Ewigkeit /ˈeːvɪ<mark>ç</mark>kaɪt/</span>
+            </td>
+            <td class="td-note">舌の前方を硬口蓋に近づける。「ヒャ」の子音部分に相当。</td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ç/</td>
+            <td class="td-spell">r の後（例外）</td>
+            <td class="td-note">
+              <span class="ex">Hor<mark>ch</mark> /hɔʁ<mark>ç</mark>/</span>
+            </td>
+            <td class="td-note">「o の後」でも r が間に入ると /x/ ではなく /ç/ になる。durch /dʊʁç/ も同様。</td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ʃ/</td>
+            <td class="td-spell">sch（別音）</td>
+            <td class="td-note">
+              <span class="ex"><mark>sch</mark>ießen /ˈ<mark>ʃ</mark>iːsən/、Ge<mark>sch</mark>meid /ɡəˈ<mark>ʃ</mark>maɪt/、rau<mark>sch</mark>en /ˈʁaʊ<mark>ʃ</mark>ən/</span>
+            </td>
+            <td class="td-note"><em>sch</em>（s+c+h の3文字）は「シュ」/ʃ/。ch とは別の組み合わせで別の音。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-3　語頭の sp・st → 「シュ」＋子音</div>
+      <p class="essay-body">語頭または強勢音節の頭に <em>sp</em> または <em>st</em> が来るとき、<em>s</em> は /ʃ/（「シュ」）に変わります。これは英語話者にも日本語話者にも意外な規則のひとつです。</p>
+
+      <div class="rule-box">
+        語頭・強勢音節頭の <strong>sp</strong> → /ʃp/（「シュプ」）　　　<strong>st</strong> → /ʃt/（「シュト」）<br>
+        ただし語中・非強勢音節では s は /s/ または /z/ のまま（例：Wester → /ˈvɛstɐ/ の -st- は /st/）。
+      </div>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>綴り</th><th>IPA</th><th>テキスト例</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-spell">st（語頭）</td>
+            <td class="td-sym">/ʃt/</td>
+            <td class="td-note"><span class="ex"><mark>st</mark>umm /<mark>ʃt</mark>ʊm/、<mark>St</mark>immen /ˈ<mark>ʃt</mark>ɪmən/、<mark>st</mark>reiten /ˈ<mark>ʃt</mark>ʁaɪtən/、Ge<mark>st</mark>ein /ɡəˈ<mark>ʃt</mark>aɪn/（強勢音節頭）</span></td>
+          </tr>
+          <tr>
+            <td class="td-spell">sp（語頭）</td>
+            <td class="td-sym">/ʃp/</td>
+            <td class="td-note"><span class="ex"><mark>sp</mark>richt /<mark>ʃp</mark>ʁɪçt/</span>　　「スプリヒト」でなく「シュプリヒト」。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-4　z → /ts/（破擦音）</div>
+      <p class="essay-body">ドイツ語の <em>z</em> は英語の「ズ」/z/ とまったく異なります。「ツ」/ts/ という破擦音です。日本語の「ツ」と同じ子音ですが、後ろに続く母音が「ア・エ・イ・オ」でも「ツ」の子音がつきます。</p>
+
+      <div class="rule-box">
+        <strong>z</strong> → 常に /ts/（「ツ」の子音）。「ツァ・ツェ・ツィ・ツォ・ツー」のように読む。
+      </div>
+
+      <p class="essay-body" style="margin-top:8px;">例：<span style="font-family:'EB Garamond',serif; font-size:15px;">zagendes</span> /ˈtsaːɡəndəs/ → 「ツァーゲンデス」、<span style="font-family:'EB Garamond',serif; font-size:15px;">zog</span> /tsoːk/ → 「ツォーク」、<span style="font-family:'EB Garamond',serif; font-size:15px;">streiten</span>（tr 冒頭の <em>t</em> は別）。</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-5　r の二通りの実現</div>
+      <p class="essay-body">ドイツ語の <em>r</em> は日本語の「ラ行」とまったく異なります。通常は喉の奥（口蓋垂）を振動・摩擦させる音 /ʁ/ ですが、音節の末尾では母音化（vocalic r）して短い「ア」に近い音になります。歌唱ではこの区別を意識することが重要です。</p>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>IPA</th><th>位置</th><th>テキスト例</th><th>発音の仕方</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-sym">/ʁ/</td>
+            <td class="td-spell">語頭・母音前</td>
+            <td class="td-note"><span class="ex"><mark>R</mark>uhn /<mark>ʁ</mark>uːn/、<mark>R</mark>ufet /ˈ<mark>ʁ</mark>uːfət/、F<mark>r</mark>ieden /ˈf<mark>ʁ</mark>iːdən/、st<mark>r</mark>eiten /ˈʃt<mark>ʁ</mark>aɪtən/</span></td>
+            <td class="td-note">口蓋垂（のどちんこ）を震わせるかのどを狭めて息を通す。フランス語の r と同系統。</td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɐ̯/</td>
+            <td class="td-spell">長母音の後の r</td>
+            <td class="td-note"><span class="ex">fü<mark>r</mark> /fyː<mark>ɐ̯</mark>/、wi<mark>r</mark> /viː<mark>ɐ̯</mark>/、keh<mark>rt</mark> /keː<mark>ɐ̯</mark>t/、de<mark>r</mark> /deː<mark>ɐ̯</mark>/</span></td>
+            <td class="td-note">r を発音せず、前の長母音に「ア」を短く添える感覚。「フューア」でなく「フューァ」。</td>
+          </tr>
+          <tr>
+            <td class="td-sym">/ɐ/</td>
+            <td class="td-spell">-er 語尾・接尾辞</td>
+            <td class="td-note"><span class="ex">Wass<mark>er</mark> /ˈvas<mark>ɐ</mark>/、Völk<mark>er</mark> /ˈfœlk<mark>ɐ</mark>/、Wächt<mark>er</mark>s /ˈvɛçt<mark>ɐ</mark>s/</span></td>
+            <td class="td-note">語末の -er は /r/ を出さず、短い「ア」だけ。「ワッサル」でなく「ワッサ」。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="essay-body">歌唱では /ʁ/ を巻き舌（trilled /r/）で代替することも多いです。いずれにせよ日本語の「ラ行」（歯茎はじき音 /ɾ/）とは根本的に異なります。</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-6　語末有声子音の無声化（Auslautverhärtung）</div>
+      <p class="essay-body">ドイツ語では語末（または形態素末）の有声閉鎖音・摩擦音が無声化します。これはドイツ語の重要な音韻規則であり、対訳資料のIPAにも反映されています。</p>
+
+      <div class="rule-box">
+        語末の <strong>b → /p/</strong>、<strong>d → /t/</strong>、<strong>g → /k/</strong>（または /ç/）、<strong>v → /f/</strong>
+      </div>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>綴り</th><th>IPA（語末）</th><th>テキスト例</th><th>注意</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-spell">-d → -t</td>
+            <td class="td-sym">/t/</td>
+            <td class="td-note"><span class="ex">un<mark>d</mark> /ʊn<mark>t</mark>/</span></td>
+            <td class="td-note">「ウンド」でなく「ウント」。非常によく出てくる。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">-b → -p</td>
+            <td class="td-sym">/p/</td>
+            <td class="td-note"><span class="ex">Gra<mark>b</mark> /ɡʁaː<mark>p</mark>/</span></td>
+            <td class="td-note">「グラーブ」でなく「グラープ」。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">-g → -k / -ç</td>
+            <td class="td-sym">/k/ or /ç/</td>
+            <td class="td-note"><span class="ex">zo<mark>g</mark> /tsoː<mark>k</mark>/（語末の g → k）</span></td>
+            <td class="td-note">-ig 語尾は Hochsprache で /ɪç/（例：Ewigkeit の -ig-）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">4-7　その他の注意すべき子音</div>
+
+      <table class="ipa-table">
+        <thead>
+          <tr><th>綴り</th><th>IPA</th><th>テキスト例</th><th>解説</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-spell">ng</td>
+            <td class="td-sym">/ŋ/</td>
+            <td class="td-note"><span class="ex">E<mark>ng</mark>el /ˈɛ<mark>ŋ</mark>əl/、Dämmer<mark>ung</mark> /ˈdɛmərʊ<mark>ŋ</mark>/</span></td>
+            <td class="td-note">英語 <em>sing</em> の最後と同じ /ŋ/。「ング」（/ŋg/）とは異なる。後ろに /g/ は来ない。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">ß, ss</td>
+            <td class="td-sym">/s/</td>
+            <td class="td-note"><span class="ex">grü<mark>ß</mark>e /ˈɡʁyː<mark>s</mark>ə/、Wasser /ˈva<mark>s</mark>ɐ/（ss=/s/）</span></td>
+            <td class="td-note">常に無声の /s/。「ズ」にはならない。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">s（語頭）</td>
+            <td class="td-sym">/z/</td>
+            <td class="td-note"><span class="ex"><mark>s</mark>ind /<mark>z</mark>ɪnt/、<mark>S</mark>ie /<mark>z</mark>iː/、<mark>s</mark>ich /<mark>z</mark>ɪç/</span></td>
+            <td class="td-note">語頭・母音前の <em>s</em> は有声 /z/。</td>
+          </tr>
+          <tr>
+            <td class="td-spell">gn</td>
+            <td class="td-sym">/ɡn/</td>
+            <td class="td-note"><span class="ex"><mark>Gn</mark>ade /ˈ<mark>ɡn</mark>aːdə/</span></td>
+            <td class="td-note">g と n を両方発音する（フランス語の gn /ɲ/ とは異なる）。「グナーデ」。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 5. アクセント -->
+    <div class="essay-header" id="stress" style="margin-top:40px;">アクセントと音節の長さ</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">5-1　語強勢の原則：語根の第一音節</div>
+      <p class="essay-body">ドイツ語の語強勢は原則として語根（Stamm）の第一音節に置かれます。IPA表記では強勢音節の直前に /ˈ/ が付いています。</p>
+      <p class="essay-body" style="margin-top:6px;">例：<span style="font-family:'EB Garamond',serif;font-size:15px;">ˈFreunde, ˈWasser, ˈHorn, ˈLampe, ˈFischen, ˈStimmen</span>　← すべて第一音節に ˈ。</p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">5-2　非分離前綴り：アクセントを取らない</div>
+      <p class="essay-body">be-, ge-, er-, ver-, ent-, zer- などの非分離前綴りはアクセントを取らず、多くは /ə/ に弱化します。IPAで確認すると ˈ が前綴りの後ろに来ています。</p>
+
+      <div class="rule-box">
+        <strong>be-</strong> /bə-/：betrogen /bəˈtʁoːɡən/　　<strong>ge-</strong> /ɡə-/：getrost /ɡəˈtʁoːst/、Gestade /ɡəˈʃtaːdə/<br>
+        <strong>er-</strong> /ɛɐ̯-/：ermahnen /ɛɐ̯ˈmaːnən/、erheben /ɛɐ̯ˈheːbən/<br>
+        <strong>ver-</strong> /fɛɐ̯-/：verlorne /fɛɐ̯ˈlɔʁnə/　　<strong>ent-</strong> /ɛnt-/：entgegen /ɛntˈɡeːɡən/
+      </div>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">5-3　複合語のアクセント</div>
+      <p class="essay-body">複合語（二つ以上の語が結合した語）では、原則として第一要素の第一音節に主アクセントが置かれます。</p>
+      <p class="essay-body" style="margin-top:6px;">例：<span style="font-family:'EB Garamond',serif;font-size:15px;">ˈRhein·wein /ˈʁaɪnvaɪn/、ˈHimmel·reich /ˈhɪməlʁaɪç/、ˈWasser·fee /ˈvasɐfeː/、ˈErden·glück /ˈɛʁdənɡlʏk/</span></p>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">5-4　長母音と短母音の見分け方</div>
+      <p class="essay-body">綴りから長短を判定するための実用的な規則をまとめます。IPAの ː 記号と照合して確認できます。</p>
+
+      <div class="rule-box">
+        <strong>長母音になる綴り</strong><br>
+        ・母音字の重複（aa, ee, oo）：See /zeː/、Boot /boːt/<br>
+        ・<em>ie</em>：dieses /ˈdiːzəs/（ie は常に /iː/）<br>
+        ・母音字 + <em>h</em>：nah /naː/、lehren /ˈleːʁən/、Wahrheit /ˈvaːɐhaɪt/<br>
+        ・強勢音節中で母音字の後に子音字が一つだけ：Lobet /ˈloːbət/、Nebel /ˈneːbəl/<br><br>
+        <strong>短母音になる綴り</strong><br>
+        ・母音字の後に子音字が二つ以上続く：stumm /ʃtʊm/、wenn /vɛn/、Wasser /ˈvasɐ/
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 6. 曲別ポイント -->
+    <div class="essay-header" id="pieces" style="margin-top:40px;">曲別ポイント解説</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">6-1　Freunde, Wasser machet stumm</div>
+      <ul class="piece-note">
+        <li>
+          <span class="pn-word">stumm</span><span class="pn-ipa">/ʃtʊm/</span>
+          語頭 <em>st</em> → /ʃt/。「スタム」でなく「シュトゥム」。/ʊ/ は短く弛緩した「ウ」。
+        </li>
+        <li>
+          <span class="pn-word">machet</span><span class="pn-ipa">/ˈmaxət/</span>
+          <em>ch</em> は直前が <em>a</em> → /x/（後暗）。「マヒェット」でなく「マハット」に近い。語末 <em>-et</em> の <em>e</em> は /ə/。
+        </li>
+        <li>
+          <span class="pn-word">Freunde</span><span class="pn-ipa">/ˈfʁɔʏndə/</span>
+          <em>eu</em> = /ɔʏ/ という二重母音。語末 <em>-e</em> = /ə/。<em>Fr-</em> の /ʁ/ に注意。
+        </li>
+        <li>
+          <span class="pn-word">doch</span><span class="pn-ipa">/dɔx/</span>
+          <em>ch</em> は直前が <em>o</em> → /x/（後暗）。「ドッヒ」でなく「ドッホ」に近い。
+        </li>
+        <li>
+          <span class="pn-word">sich's</span><span class="pn-ipa">/zɪçs/</span>
+          <em>ch</em> は直前が <em>i</em> → /ç/（前明）。その後ろに 's（es の縮約）が続く。
+        </li>
+        <li>
+          <span class="pn-word">spricht</span><span class="pn-ipa">/ʃpʁɪçt/</span>
+          語頭 <em>sp</em> → /ʃp/。さらに <em>ch</em>（直前が <em>i</em>）→ /ç/。「スプリヒト」ではなく「シュプリヒト」。
+        </li>
+      </ul>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">6-2　Lobet den Herrn, alle Heiden</div>
+      <ul class="piece-note">
+        <li>
+          <span class="pn-word">Lobet</span><span class="pn-ipa">/ˈloːbət/</span>
+          <em>o</em> は長母音 /oː/（後ろに子音1つ）。<em>b</em> は語末でないので有声 /b/ のまま。語末 <em>-et</em> = /ət/。
+        </li>
+        <li>
+          <span class="pn-word">Völker</span><span class="pn-ipa">/ˈfœlkɐ/</span>
+          <em>V</em> = /f/。<em>ö</em> = /œ/（短い、口を開いたウムラウト）。<em>-er</em> = /ɐ/（「ル」でなく「ア」）。
+        </li>
+        <li>
+          <span class="pn-word">Gnade</span><span class="pn-ipa">/ˈɡnaːdə/</span>
+          <em>gn</em> は /ɡn/ として両方発音する。「ナーデ」ではなく「グナーデ」。
+        </li>
+        <li>
+          <span class="pn-word">Ewigkeit</span><span class="pn-ipa">/ˈeːvɪçkaɪt/</span>
+          <em>-ig-</em> = /ɪç/（舞台発音）。全体は「エーヴィヒカイト」。<em>-keit</em> の <em>ei</em> = /aɪ/。
+        </li>
+        <li>
+          <span class="pn-word">Alleluja</span><span class="pn-ipa">/alɛˈluːja/</span>
+          ラテン語起源のため第3音節 <em>lu</em> に主アクセント（ˈ が lu の前）。「アレルーヤ」。
+        </li>
+      </ul>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">6-3　Die Wasserfee, Op. 21</div>
+      <ul class="piece-note">
+        <li>
+          <span class="pn-word">schießen</span><span class="pn-ipa">/ˈʃiːsən/</span>
+          <em>sch</em> = /ʃ/、<em>ie</em> = /iː/、<em>ß</em> = /s/。「シーセン」（「シ」は「シュ」ではなく、sch が「シュ」で後に ie が続く）。
+        </li>
+        <li>
+          <span class="pn-word">feuchte</span><span class="pn-ipa">/ˈfɔʏçtə/</span>
+          <em>eu</em> = /ɔʏ/ 二重母音。<em>ch</em> は直前が二重母音 /ɔʏ/（eu は「明」母音系）→ /ç/（前明）。
+        </li>
+        <li>
+          <span class="pn-word">grüße</span><span class="pn-ipa">/ˈɡʁyːsə/</span>
+          <em>ü</em> = /yː/（長）、<em>ß</em> = /s/。「グリューセ（口はウ）」のイメージ。
+        </li>
+        <li>
+          <span class="pn-word">Horch</span><span class="pn-ipa">/hɔʁç/</span>
+          <em>ch</em> の前は <em>r</em>（子音）→ /ç/（前明）。直前の <em>o</em> があっても、r が挟まると /x/ にならない。
+        </li>
+        <li>
+          <span class="pn-word">Möwen</span><span class="pn-ipa">/ˈmøːvən/</span>
+          <em>ö</em> = /øː/（長）、<em>w</em> = /v/。「モーヴェン」（唇丸めたまま）。
+        </li>
+        <li>
+          <span class="pn-word">flüstert</span><span class="pn-ipa">/ˈflʏstɐt/</span>
+          <em>fl-</em> 子音結合、<em>ü</em> = /ʏ/（短）。<em>-ert</em> = /ɐt/（er → /ɐ/）。
+        </li>
+      </ul>
+    </div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">6-4　Nachtwache II, Op. 104 No. 2</div>
+      <ul class="piece-note">
+        <li>
+          <span class="pn-word">zagendes</span><span class="pn-ipa">/ˈtsaːɡəndəs/</span>
+          語頭 <em>z</em> = /ts/（破擦音）。「ザーゲンデス」でなく「ツァーゲンデス」。<em>a</em> は長母音 /aː/。
+        </li>
+        <li>
+          <span class="pn-word">flüsternden</span><span class="pn-ipa">/ˈflʏstɐndən/</span>
+          <em>fl-</em> 子音結合 + <em>ü</em> = /ʏ/。<em>-ern-</em> の r は /ɐ/ に弱化。<em>st</em> は語中（強勢音節内）→ /st/（/ʃt/ にはならない）。
+        </li>
+        <li>
+          <span class="pn-word">Stimmen</span><span class="pn-ipa">/ˈʃtɪmən/</span>
+          語頭 <em>St</em> → /ʃt/。<em>i</em> = /ɪ/（短）、<em>mm</em> は短母音の証。
+        </li>
+        <li>
+          <span class="pn-word">Lösche</span><span class="pn-ipa">/ˈlœʃə/</span>
+          <em>ö</em> = /œ/（短）、<em>sch</em> = /ʃ/。命令形。「レッシェ（唇丸め）」のイメージ。
+        </li>
+        <li>
+          <span class="pn-word">getrost</span><span class="pn-ipa">/ɡəˈtʁoːst/</span>
+          前綴り <em>ge-</em> = /ɡə/（無アクセント）、<em>trost</em> に主アクセント。<em>o</em> = /oː/（長）。
+        </li>
+        <li>
+          <span class="pn-word">hülle … ein</span><span class="pn-ipa">/ˈhʏlə/ … /aɪn/</span>
+          <em>ü</em> = /ʏ/（短）。<em>ein-</em> は分離前綴りで文末に置かれる（<em>einwickeln</em>「包む」の意）。<em>ein</em> = /aɪn/（二重母音）。
+        </li>
+      </ul>
+    </div>
+
+    <!-- ══════════════════════════════════════════════ 7. チェックリスト -->
+    <div class="essay-header" id="checklist" style="margin-top:40px;">よくある間違いチェックリスト</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">日本語話者が間違えやすいポイント一覧</div>
+      <p class="essay-body">以下の表で、自分が間違えやすい箇所を確認してください。「間違いがち」の列は典型的な誤読です。</p>
+
+      <table class="check-table">
+        <thead>
+          <tr>
+            <th>文字・綴り</th>
+            <th>間違いがち</th>
+            <th>正しい読み</th>
+            <th>テキスト例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cd-char">w</td>
+            <td class="cd-wrong">ワ行 /w/</td>
+            <td class="cd-right">ヴァ行 /v/</td>
+            <td><span class="cd-ex">Wasser, Wein, wenn</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">v</td>
+            <td class="cd-wrong">ヴァ行 /v/</td>
+            <td class="cd-right">ファ行 /f/</td>
+            <td><span class="cd-ex">Völker, von, verlorne</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">ch（a/o/u後）</td>
+            <td class="cd-wrong">チャ行 /tʃ/</td>
+            <td class="cd-right">後暗 /x/</td>
+            <td><span class="cd-ex">doch, machet, hauchen</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">ch（e/i後）</td>
+            <td class="cd-wrong">チャ行 /tʃ/</td>
+            <td class="cd-right">前明 /ç/</td>
+            <td><span class="cd-ex">nicht, sich, feuchte</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">z</td>
+            <td class="cd-wrong">ザ行 /z/</td>
+            <td class="cd-right">ツァ行 /ts/</td>
+            <td><span class="cd-ex">zagendes, zog</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">st（語頭）</td>
+            <td class="cd-wrong">スト /st/</td>
+            <td class="cd-right">シュト /ʃt/</td>
+            <td><span class="cd-ex">stumm, Stimmen, streiten</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">sp（語頭）</td>
+            <td class="cd-wrong">スプ /sp/</td>
+            <td class="cd-right">シュプ /ʃp/</td>
+            <td><span class="cd-ex">spricht</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">-er（語末）</td>
+            <td class="cd-wrong">エル /-eɾ/</td>
+            <td class="cd-right">短いア /ɐ/</td>
+            <td><span class="cd-ex">Wasser, Völker, Wächters</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">-e（語末）</td>
+            <td class="cd-wrong">エ /e/（強く）</td>
+            <td class="cd-right">シュワー /ə/</td>
+            <td><span class="cd-ex">Freunde, Weine, Lampe</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">r（語頭）</td>
+            <td class="cd-wrong">ラ行 /ɾ/</td>
+            <td class="cd-right">口蓋垂 /ʁ/</td>
+            <td><span class="cd-ex">Ruhn, Rufet, Frieden</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">ng</td>
+            <td class="cd-wrong">ング /ŋɡ/</td>
+            <td class="cd-right">鼻軟口蓋音 /ŋ/</td>
+            <td><span class="cd-ex">Engel, Dämmerung</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">und（語末d）</td>
+            <td class="cd-wrong">ウンド /ʊnd/</td>
+            <td class="cd-right">ウント /ʊnt/</td>
+            <td><span class="cd-ex">und（全曲に登場）</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">ü（長）</td>
+            <td class="cd-wrong">ウ /u/</td>
+            <td class="cd-right">円唇前舌 /yː/</td>
+            <td><span class="cd-ex">über, für, drüben</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">ö（短）</td>
+            <td class="cd-wrong">オ /o/</td>
+            <td class="cd-right">円唇中舌 /œ/</td>
+            <td><span class="cd-ex">Völker, Lösche</span></td>
+          </tr>
+          <tr>
+            <td class="cd-char">eu / äu</td>
+            <td class="cd-wrong">エウ（二音節）</td>
+            <td class="cd-right">一音節 /ɔʏ/</td>
+            <td><span class="cd-ex">Freunde, feuchte</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /essay -->
+</div><!-- /page -->
+</body>
+</html>
