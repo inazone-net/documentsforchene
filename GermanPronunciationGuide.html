@@ -330,45 +330,6 @@
     color: var(--ink);
   }
 
-  /* ── piece note list ── */
-  .piece-note {
-    list-style: none;
-    margin: 8px 0 0 0;
-    padding: 0;
-  }
-  .piece-note li {
-    font-family: 'Noto Serif JP', serif;
-    font-size: 12.5px;
-    font-weight: 300;
-    color: var(--ink-mid);
-    line-height: 1.9;
-    padding: 5px 0 5px 16px;
-    position: relative;
-    border-bottom: 1px solid rgba(212,201,188,0.35);
-  }
-  .piece-note li:last-child { border-bottom: none; }
-  .piece-note li::before {
-    content: '·';
-    position: absolute;
-    left: 4px;
-    color: var(--accent-soft);
-    font-size: 16px;
-    line-height: 1.9;
-  }
-  .piece-note .pn-word {
-    font-family: 'EB Garamond', serif;
-    font-size: 15px;
-    color: var(--ink);
-    margin-right: 4px;
-  }
-  .piece-note .pn-ipa {
-    font-family: 'Crimson Pro', serif;
-    font-style: italic;
-    font-size: 12px;
-    color: var(--ink-faint);
-    margin-right: 8px;
-  }
-
   /* ── IPA intro symbols ── */
   .ipa-symbol-row {
     display: flex;
@@ -402,7 +363,7 @@
   /* ── charts & diagrams ── */
   .chart-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 6px; }
   .vowel-chart { width: 100%; max-width: 530px; display: block; margin: 0 auto; }
-  .artic-diagram { width: 100%; max-width: 430px; display: block; margin: 0 auto; }
+  .artic-diagram { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
   .chart-caption {
     text-align: center;
     font-family: 'Noto Serif JP', serif;
@@ -508,8 +469,6 @@
     .td-note .ex { font-size: 9px; }
     .rule-box { font-size: 8px; padding: 4px 8px; margin: 3mm 0; }
     .toc { display: none; }
-    .piece-note li { font-size: 8px; line-height: 1.6; padding: 2px 0 2px 10px; }
-    .piece-note .pn-word { font-size: 10px; }
   }
 
   /* ── mobile ── */
@@ -538,8 +497,7 @@
       <li><span class="toc-num">3.</span><a href="#vowels">母音（Vokale）</a></li>
       <li><span class="toc-num">4.</span><a href="#consonants">子音（Konsonanten）</a></li>
       <li><span class="toc-num">5.</span><a href="#stress">アクセントと音節の長さ</a></li>
-      <li><span class="toc-num">6.</span><a href="#pieces">曲別ポイント解説</a></li>
-      <li><span class="toc-num">7.</span><a href="#checklist">よくある間違いチェックリスト</a></li>
+      <li><span class="toc-num">6.</span><a href="#checklist">よくある間違いチェックリスト</a></li>
     </ul>
   </div>
 
@@ -1005,78 +963,105 @@
 
       <!-- ── articulatory cross-section diagram ── -->
       <div class="chart-wrap">
-        <svg class="artic-diagram" viewBox="0 0 430 270" xmlns="http://www.w3.org/2000/svg">
+        <svg class="artic-diagram" viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg">
+
+          <!-- ── Head silhouette (right sagittal view, stylized) ── -->
+          <!-- Skull cap + forehead + nose bump + upper lip + chin + neck + back of head -->
+          <path d="M 68,310
+                   L 68,260 Q 55,240 50,215 Q 44,185 56,168
+                   L 56,155 Q 66,140 72,128
+                   Q 65,108 66,85
+                   Q 68,45 100,22 Q 135,4 185,4
+                   Q 260,4 315,30 Q 360,55 378,110
+                   Q 392,160 385,220 Q 378,270 355,295
+                   Q 330,315 295,318 L 68,310 Z"
+                fill="none" stroke="#b0a898" stroke-width="2.2" stroke-linejoin="round"/>
+
+          <!-- Neck right edge (stylized) -->
+          <line x1="355" y1="295" x2="355" y2="340" stroke="#b0a898" stroke-width="2"/>
+          <line x1="68"  y1="310" x2="68"  y2="340" stroke="#b0a898" stroke-width="2"/>
+
+          <!-- Eye (simple ellipse to confirm head orientation) -->
+          <ellipse cx="118" cy="60" rx="16" ry="10" fill="none" stroke="#b0a898" stroke-width="1.4"/>
+          <circle  cx="118" cy="60" r="5" fill="#d8d0c8" opacity="0.6"/>
+
+          <!-- Title inside diagram -->
+          <text x="248" y="22" font-size="8" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">頭部矢状断面（右半面）</text>
+
+          <!-- ── Oral cavity internal structures ── -->
 
           <!-- Upper palate: lip → alveolar ridge → hard palate → soft palate → uvula → pharynx -->
-          <path d="M 48,145 L 64,124 L 82,116 Q 128,98 148,95 Q 192,76 215,74 Q 258,72 276,88 Q 290,104 293,122 L 375,122 L 375,240"
+          <path d="M 80,175 L 96,153 L 116,145
+                   Q 162,127 182,124 Q 226,105 250,103
+                   Q 293,101 312,117 Q 326,133 329,152
+                   L 355,152 L 355,295"
                 fill="none" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
           <!-- Lower jaw and tongue (filled shape) -->
-          <path d="M 48,155 L 64,136 L 82,130 Q 128,130 150,137 Q 196,146 240,142 Q 272,142 293,162 L 375,218 L 375,240 L 22,240 L 22,175 Q 35,162 48,155 Z"
+          <path d="M 80,185 L 96,165 L 116,160
+                   Q 162,160 184,167 Q 230,176 274,172
+                   Q 306,172 329,192
+                   L 355,250 L 355,318 L 68,310 L 68,200
+                   Q 74,190 80,185 Z"
                 fill="rgba(210,185,160,0.13)" stroke="#7a6d62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Tongue top surface (accent highlight) -->
-          <path d="M 82,131 Q 128,131 150,138 Q 196,147 240,143 Q 272,143 292,163"
+          <!-- Tongue top surface highlight -->
+          <path d="M 116,161 Q 162,161 184,168 Q 230,177 274,173 Q 306,173 328,193"
                 fill="none" stroke="#c4896a" stroke-width="1.2" opacity="0.5"/>
 
           <!-- Upper teeth -->
-          <rect x="69"  y="116" width="5" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="76"  y="116" width="5" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="83"  y="116" width="4" height="10" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="101" y="145" width="5" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="108" y="145" width="5" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="115" y="145" width="4" height="11" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
           <!-- Lower teeth -->
-          <rect x="69"  y="129" width="5" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="76"  y="129" width="5" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
-          <rect x="83"  y="129" width="4" height="8" fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="101" y="159" width="5" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="108" y="159" width="5" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
+          <rect x="115" y="159" width="4" height="9"  fill="#f5f0e8" stroke="#b8ada4" stroke-width="0.8" rx="0.5"/>
 
-          <!-- Nose (simplified ellipse outline) -->
-          <ellipse cx="48" cy="103" rx="22" ry="30" fill="none" stroke="#b8ada4" stroke-width="1" stroke-dasharray="3,2"/>
-          <line x1="28" y1="114" x2="28" y2="148" stroke="#b8ada4" stroke-width="1"/>
-          <line x1="68" y1="114" x2="68" y2="140" stroke="#b8ada4" stroke-width="1"/>
-
-          <!-- Structural labels (inside diagram) -->
-          <text x="200" y="65" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">硬口蓋</text>
-          <text x="264" y="64" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">軟口蓋</text>
-          <text x="298" y="95" font-size="7.5" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">口蓋垂</text>
-          <text x="188" y="168" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">舌</text>
-          <text x="408" y="182" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">咽頭</text>
+          <!-- Structural labels -->
+          <text x="234" y="94"  font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">硬口蓋</text>
+          <text x="298" y="93"  font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">軟口蓋</text>
+          <text x="334" y="124" font-size="7.5" fill="#b8ada4" text-anchor="start"  font-style="italic" font-family="serif">口蓋垂</text>
+          <text x="222" y="198" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">舌</text>
+          <text x="374" y="220" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-style="italic" font-family="serif">咽頭</text>
 
           <!-- Direction labels -->
-          <text x="48"  y="258" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">← 前方（口唇）</text>
-          <text x="360" y="258" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">後方（咽頭） →</text>
+          <text x="90"  y="330" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">← 前方（口唇）</text>
+          <text x="320" y="330" font-size="7.5" fill="#b8ada4" text-anchor="middle" font-family="sans-serif">後方（咽頭） →</text>
 
-          <!-- ── place-of-articulation markers ① – ⑧ ── -->
+          <!-- ── Place-of-articulation markers ① – ⑧ ── -->
 
-          <!-- ① Bilabial: at lip junction -->
-          <circle cx="48"  cy="150" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="48"  y="154.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">①</text>
+          <!-- ① Bilabial -->
+          <circle cx="80"  cy="180" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="80"  y="184.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">①</text>
 
-          <!-- ② Labiodental: upper teeth / lower lip -->
-          <circle cx="78"  cy="114" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="78"  y="118.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">②</text>
+          <!-- ② Labiodental -->
+          <circle cx="110" cy="143" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="110" y="147.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">②</text>
 
-          <!-- ③ Alveolar: alveolar ridge -->
-          <circle cx="148" cy="93"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="148" y="97.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">③</text>
+          <!-- ③ Alveolar -->
+          <circle cx="182" cy="122" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="182" y="126.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">③</text>
 
-          <!-- ④ Postalveolar: just behind alveolar -->
-          <circle cx="188" cy="76"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="188" y="80.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">④</text>
+          <!-- ④ Postalveolar -->
+          <circle cx="222" cy="105" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="222" y="109.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">④</text>
 
-          <!-- ⑤ Palatal: hard palate -->
-          <circle cx="218" cy="72"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="218" y="76.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑤</text>
+          <!-- ⑤ Palatal -->
+          <circle cx="252" cy="101" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="252" y="105.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑤</text>
 
-          <!-- ⑥ Velar: soft palate -->
-          <circle cx="262" cy="72"  r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="262" y="76.5"  font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑥</text>
+          <!-- ⑥ Velar -->
+          <circle cx="296" cy="101" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="296" y="105.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑥</text>
 
           <!-- ⑦ Uvular -->
-          <circle cx="292" cy="103" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="292" y="107.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑦</text>
+          <circle cx="328" cy="132" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="328" y="136.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑦</text>
 
-          <!-- ⑧ Glottal: in pharynx -->
-          <circle cx="375" cy="175" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
-          <text x="375" y="179.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑧</text>
+          <!-- ⑧ Glottal -->
+          <circle cx="355" cy="208" r="10" fill="#f5f0e8" stroke="#8b4a2a" stroke-width="1.6"/>
+          <text x="355" y="212.5" font-size="10" fill="#8b4a2a" text-anchor="middle" font-weight="bold" font-family="serif">⑧</text>
         </svg>
       </div>
 
@@ -1449,126 +1434,7 @@
       </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════ 6. 曲別ポイント -->
-    <div class="essay-header" id="pieces" style="margin-top:40px;">曲別ポイント解説</div>
-
-    <div class="essay-section">
-      <div class="essay-section-title">6-1　Freunde, Wasser machet stumm</div>
-      <ul class="piece-note">
-        <li>
-          <span class="pn-word">stumm</span><span class="pn-ipa">/ʃtʊm/</span>
-          語頭 <em>st</em> → /ʃt/。「スタム」でなく「シュトゥム」。/ʊ/ は短く弛緩した「ウ」。
-        </li>
-        <li>
-          <span class="pn-word">machet</span><span class="pn-ipa">/ˈmaxət/</span>
-          <em>ch</em> は直前が <em>a</em> → /x/（後暗）。「マヒェット」でなく「マハット」に近い。語末 <em>-et</em> の <em>e</em> は /ə/。
-        </li>
-        <li>
-          <span class="pn-word">Freunde</span><span class="pn-ipa">/ˈfʁɔʏndə/</span>
-          <em>eu</em> = /ɔʏ/ という二重母音。語末 <em>-e</em> = /ə/。<em>Fr-</em> の /ʁ/ に注意。
-        </li>
-        <li>
-          <span class="pn-word">doch</span><span class="pn-ipa">/dɔx/</span>
-          <em>ch</em> は直前が <em>o</em> → /x/（後暗）。「ドッヒ」でなく「ドッホ」に近い。
-        </li>
-        <li>
-          <span class="pn-word">sich's</span><span class="pn-ipa">/zɪçs/</span>
-          <em>ch</em> は直前が <em>i</em> → /ç/（前明）。その後ろに 's（es の縮約）が続く。
-        </li>
-        <li>
-          <span class="pn-word">spricht</span><span class="pn-ipa">/ʃpʁɪçt/</span>
-          語頭 <em>sp</em> → /ʃp/。さらに <em>ch</em>（直前が <em>i</em>）→ /ç/。「スプリヒト」ではなく「シュプリヒト」。
-        </li>
-      </ul>
-    </div>
-
-    <div class="essay-section">
-      <div class="essay-section-title">6-2　Lobet den Herrn, alle Heiden</div>
-      <ul class="piece-note">
-        <li>
-          <span class="pn-word">Lobet</span><span class="pn-ipa">/ˈloːbət/</span>
-          <em>o</em> は長母音 /oː/（後ろに子音1つ）。<em>b</em> は語末でないので有声 /b/ のまま。語末 <em>-et</em> = /ət/。
-        </li>
-        <li>
-          <span class="pn-word">Völker</span><span class="pn-ipa">/ˈfœlkɐ/</span>
-          <em>V</em> = /f/。<em>ö</em> = /œ/（短い、口を開いたウムラウト）。<em>-er</em> = /ɐ/（「ル」でなく「ア」）。
-        </li>
-        <li>
-          <span class="pn-word">Gnade</span><span class="pn-ipa">/ˈɡnaːdə/</span>
-          <em>gn</em> は /ɡn/ として両方発音する。「ナーデ」ではなく「グナーデ」。
-        </li>
-        <li>
-          <span class="pn-word">Ewigkeit</span><span class="pn-ipa">/ˈeːvɪçkaɪt/</span>
-          <em>-ig-</em> = /ɪç/（舞台発音）。全体は「エーヴィヒカイト」。<em>-keit</em> の <em>ei</em> = /aɪ/。
-        </li>
-        <li>
-          <span class="pn-word">Alleluja</span><span class="pn-ipa">/alɛˈluːja/</span>
-          ラテン語起源のため第3音節 <em>lu</em> に主アクセント（ˈ が lu の前）。「アレルーヤ」。
-        </li>
-      </ul>
-    </div>
-
-    <div class="essay-section">
-      <div class="essay-section-title">6-3　Die Wasserfee, Op. 21</div>
-      <ul class="piece-note">
-        <li>
-          <span class="pn-word">schießen</span><span class="pn-ipa">/ˈʃiːsən/</span>
-          <em>sch</em> = /ʃ/、<em>ie</em> = /iː/、<em>ß</em> = /s/。「シーセン」（「シ」は「シュ」ではなく、sch が「シュ」で後に ie が続く）。
-        </li>
-        <li>
-          <span class="pn-word">feuchte</span><span class="pn-ipa">/ˈfɔʏçtə/</span>
-          <em>eu</em> = /ɔʏ/ 二重母音。<em>ch</em> は直前が二重母音 /ɔʏ/（eu は「明」母音系）→ /ç/（前明）。
-        </li>
-        <li>
-          <span class="pn-word">grüße</span><span class="pn-ipa">/ˈɡʁyːsə/</span>
-          <em>ü</em> = /yː/（長）、<em>ß</em> = /s/。「グリューセ（口はウ）」のイメージ。
-        </li>
-        <li>
-          <span class="pn-word">Horch</span><span class="pn-ipa">/hɔʁç/</span>
-          <em>ch</em> の前は <em>r</em>（子音）→ /ç/（前明）。直前の <em>o</em> があっても、r が挟まると /x/ にならない。
-        </li>
-        <li>
-          <span class="pn-word">Möwen</span><span class="pn-ipa">/ˈmøːvən/</span>
-          <em>ö</em> = /øː/（長）、<em>w</em> = /v/。「モーヴェン」（唇丸めたまま）。
-        </li>
-        <li>
-          <span class="pn-word">flüstert</span><span class="pn-ipa">/ˈflʏstɐt/</span>
-          <em>fl-</em> 子音結合、<em>ü</em> = /ʏ/（短）。<em>-ert</em> = /ɐt/（er → /ɐ/）。
-        </li>
-      </ul>
-    </div>
-
-    <div class="essay-section">
-      <div class="essay-section-title">6-4　Nachtwache II, Op. 104 No. 2</div>
-      <ul class="piece-note">
-        <li>
-          <span class="pn-word">zagendes</span><span class="pn-ipa">/ˈtsaːɡəndəs/</span>
-          語頭 <em>z</em> = /ts/（破擦音）。「ザーゲンデス」でなく「ツァーゲンデス」。<em>a</em> は長母音 /aː/。
-        </li>
-        <li>
-          <span class="pn-word">flüsternden</span><span class="pn-ipa">/ˈflʏstɐndən/</span>
-          <em>fl-</em> 子音結合 + <em>ü</em> = /ʏ/。<em>-ern-</em> の r は /ɐ/ に弱化。<em>st</em> は語中（強勢音節内）→ /st/（/ʃt/ にはならない）。
-        </li>
-        <li>
-          <span class="pn-word">Stimmen</span><span class="pn-ipa">/ˈʃtɪmən/</span>
-          語頭 <em>St</em> → /ʃt/。<em>i</em> = /ɪ/（短）、<em>mm</em> は短母音の証。
-        </li>
-        <li>
-          <span class="pn-word">Lösche</span><span class="pn-ipa">/ˈlœʃə/</span>
-          <em>ö</em> = /œ/（短）、<em>sch</em> = /ʃ/。命令形。「レッシェ（唇丸め）」のイメージ。
-        </li>
-        <li>
-          <span class="pn-word">getrost</span><span class="pn-ipa">/ɡəˈtʁoːst/</span>
-          前綴り <em>ge-</em> = /ɡə/（無アクセント）、<em>trost</em> に主アクセント。<em>o</em> = /oː/（長）。
-        </li>
-        <li>
-          <span class="pn-word">hülle … ein</span><span class="pn-ipa">/ˈhʏlə/ … /aɪn/</span>
-          <em>ü</em> = /ʏ/（短）。<em>ein-</em> は分離前綴りで文末に置かれる（<em>einwickeln</em>「包む」の意）。<em>ein</em> = /aɪn/（二重母音）。
-        </li>
-      </ul>
-    </div>
-
-    <!-- ══════════════════════════════════════════════ 7. チェックリスト -->
+    <!-- ══════════════════════════════════════════════ 6. チェックリスト -->
     <div class="essay-header" id="checklist" style="margin-top:40px;">よくある間違いチェックリスト</div>
 
     <div class="essay-section">
