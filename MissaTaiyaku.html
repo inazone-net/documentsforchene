@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>対訳資料 — ミサ曲（Kyrie / Gloria / Credo / Sanctus / Benedictus / Agnus Dei）</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d342a;
+    --ink-light: #7a6d62;
+    --ink-faint: #b8ada4;
+    --accent: #8b4a2a;
+    --accent-soft: #c4896a;
+    --paper: #f5f0e8;
+    --paper-warm: #ede6d8;
+    --rule: #d4c9bc;
+    --blue-gloss: #3a5a7c;
+    --blue-muted: #6a8aac;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(180,160,140,0.07) 27px,
+        rgba(180,160,140,0.07) 28px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  .piece {
+    margin-bottom: 80px;
+  }
+  .piece-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--rule);
+    position: relative;
+  }
+  .piece-title::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--accent-soft);
+    margin-top: 10px;
+  }
+  .piece-subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-light);
+    margin-bottom: 28px;
+  }
+
+  .stanza {
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stanza-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stanza-num {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .stanza-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--rule), transparent);
+  }
+
+  .line-block {
+    margin-bottom: 6px;
+    padding: 4px 0;
+    transition: background 0.2s;
+  }
+  .line-block:hover {
+    background: rgba(139,74,42,0.03);
+    border-radius: 4px;
+  }
+
+  .line-row {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .word-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .word-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 3px;
+    min-width: 0;
+  }
+
+  .w-orig {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .w-mean {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 10.5px;
+    font-weight: 300;
+    color: var(--blue-gloss);
+    margin-top: 2px;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+
+  .trans-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--accent-soft);
+    white-space: nowrap;
+    padding-left: 18px;
+    padding-bottom: 3px;
+    margin-left: auto;
+  }
+
+  .footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 28px;
+    padding: 6px 20px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-light);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .print-btn:hover { border-color: var(--accent-soft); color: var(--accent); }
+
+  @media print {
+    :root {
+      --ink: #000;
+      --ink-mid: #000;
+      --ink-light: #000;
+      --ink-faint: #000;
+      --accent: #000;
+      --accent-soft: #000;
+      --rule: #000;
+      --blue-gloss: #000;
+      --blue-muted: #000;
+    }
+    @page { size: A4 portrait; margin: 5mm 13mm 5mm 13mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: white !important; }
+    body::before { display: none; }
+    .print-btn { display: none; }
+    .page { max-width: 100%; padding: 0; }
+    .piece { margin-bottom: 0; }
+    .piece-title { font-size: 16px; margin-bottom: 2mm; padding-bottom: 1.5mm; }
+    .piece-title::after { margin-top: 4px; }
+    .piece + .piece { margin-top: 0; page-break-before: always; }
+    .stanza { margin-bottom: 2mm; opacity: 1; transform: none; animation: none; }
+    .stanza-header { margin-bottom: 0.8mm; }
+    .stanza-num { font-size: 8.5px; }
+    .line-block { margin-bottom: 0.4mm; padding: 0; }
+    .line-block:hover { background: none; }
+    .w-orig { font-size: 14.5px; line-height: 1.2; }
+    .w-mean { font-size: 7.5px; margin-top: 1px; line-height: 1.2; }
+    .word-unit { padding: 0 2px; }
+    .trans-text { font-size: 10.5px; padding-left: 8px; padding-bottom: 0; }
+    .footer { margin-top: 2mm; padding-top: 1.5mm; font-size: 8px; }
+  }
+
+  .commentary {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--rule);
+  }
+  .commentary-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .commentary h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    margin: 22px 0 8px;
+    letter-spacing: 0.02em;
+  }
+  .commentary h4 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 16px 0 6px;
+  }
+  .commentary p {
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.85;
+    margin-bottom: 10px;
+  }
+  .commentary table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+  }
+  .commentary th {
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-light);
+    border-bottom: 1px solid var(--rule);
+    padding: 4px 10px;
+    text-align: left;
+  }
+  .commentary td {
+    font-size: 11.5px;
+    color: var(--ink-mid);
+    padding: 5px 10px;
+    border-bottom: 1px solid rgba(180,160,140,0.2);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+  .commentary blockquote {
+    border-left: 2px solid var(--accent-soft);
+    padding: 6px 0 6px 14px;
+    margin: 10px 0;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-light);
+    line-height: 1.75;
+  }
+  .commentary ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 8px 0 12px;
+  }
+  .commentary li {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    padding-left: 1.2em;
+    text-indent: -1.2em;
+    margin-bottom: 4px;
+  }
+  .commentary li::before {
+    content: '― ';
+    color: var(--accent-soft);
+  }
+  .commentary hr {
+    border: none;
+    border-top: 1px dashed var(--rule);
+    margin: 18px 0;
+  }
+
+  @media print {
+    .commentary { margin-top: 3mm; padding-top: 2mm; }
+    .commentary-title { font-size: 12px; margin-bottom: 2mm; }
+    .commentary h3 { font-size: 10.5px; margin: 3mm 0 1mm; }
+    .commentary h4 { font-size: 9.5px; margin: 2mm 0 0.5mm; }
+    .commentary p, .commentary td, .commentary li { font-size: 8.5px; line-height: 1.65; }
+    .commentary th { font-size: 8.5px; padding: 2px 6px; }
+    .commentary td { padding: 3px 6px; }
+    .commentary blockquote { font-size: 8.5px; padding-left: 8px; margin: 1.5mm 0; }
+    .commentary hr { margin: 2mm 0; }
+  }
+
+  .toc {
+    margin-bottom: 56px;
+    padding: 24px 28px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .toc-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--ink-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .toc ul {
+    list-style: none;
+    columns: 2;
+    gap: 24px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+  }
+  .toc a {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .toc a:hover { text-decoration: underline; }
+  @media print { .toc { display: none; } }
+
+  @media (max-width: 600px) {
+    .page { padding: 32px 20px 48px; }
+    .piece-title { font-size: 22px; }
+    .w-orig { font-size: 17px; }
+    .word-unit { padding: 0 5px; }
+    .toc ul { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <button class="print-btn" onclick="window.print()">印刷 / A4 で保存</button>
+
+  <div class="toc">
+    <div class="toc-title">目次</div>
+    <ul>
+      <li><a href="#kyrie">I. Kyrie（キリエ）</a></li>
+      <li><a href="#gloria">II. Gloria（グロリア）</a></li>
+      <li><a href="#credo">III. Credo（クレド）</a></li>
+      <li><a href="#sanctus">IV. Sanctus（サンクトゥス）</a></li>
+      <li><a href="#benedictus">V. Benedictus（ベネディクトゥス）</a></li>
+      <li><a href="#agnusdei">VI. Agnus Dei（アニュス・デイ）</a></li>
+    </ul>
+  </div>
+
+  <!-- ===================== KYRIE ===================== -->
+  <section class="piece" id="kyrie">
+    <div class="piece-title">I. Kyrie</div>
+    <div class="piece-subtitle">あわれみの讃歌 — Kyrie eleison</div>
+    <main id="content-kyrie"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置</h3>
+      <p>Kyrieはミサの開祭部に置かれる<strong>あわれみの讃歌</strong>であり、通常ミサ曲（Missa）の中で唯一<strong>ギリシア語</strong>のまま残されたテキストです。ラテン語化が進んだローマ典礼の中にギリシア語が残存していること自体が、この祈りの古さを物語っています。テキストは "Kyrie eleison"（主よ、いつくしみを）と "Christe eleison"（キリストよ、いつくしみを）の交唱で構成され、伝統的に <em>3回・3回・3回</em>、合計9回の反復で歌われます——これは三位一体（父・子・聖霊）への三重の呼びかけとして解釈されてきました。</p>
+
+      <hr>
+
+      <h3>起源とギリシア語が残った理由</h3>
+      <p>"Kyrie eleison"（Κύριε ἐλέησον）は元来、東方教会の連祷（リタニー）に由来する応唱句で、4世紀頃には既にエルサレムやアンティオキアの礼拝で用いられていたことが記録されています。ローマ教会は4〜5世紀にかけて多くの祈りをラテン語に翻訳しましたが、Kyrieは会衆にとって馴染み深い定型句として、翻訳されずにそのままの形で受け継がれました。教皇大グレゴリウス1世（在位590–604）の時代に、現在のミサにおける位置と反復回数の形式が整えられたと伝えられています。</p>
+
+      <hr>
+
+      <h3>聖書的背景</h3>
+      <p><em>eleison</em>（憐れんでください）という嘆願は、新約聖書の中で繰り返し現れる祈りの型です。</p>
+      <blockquote>「主よ、わたしを憐れんでください」（マタイ15:22、カナンの女の懇願）<br>「イエスよ、わたしを憐れんでください」（ルカ18:38、盲人バルティマイの叫び）</blockquote>
+      <p>これらは社会的に見捨てられた者・病者が、自らの無力さの中からキリストに向けて発した切実な叫びです。Kyrieはミサの冒頭に置かれることで、会衆全体がまずこの「叫びの姿勢」——自分の義ではなく神の憐れみに依りすがる姿勢——に立つことを促します。すなわちKyrieは単なる謝罪ではなく、<strong>神の本質としての憐れみ（ヘブライ語 <em>chesed</em>、ギリシア語 <em>eleos</em>）</strong>への信頼の表明です。</p>
+
+      <hr>
+
+      <h3>三位一体構造</h3>
+      <table>
+        <thead><tr><th>呼びかけ</th><th>対象</th><th>神学的含意</th></tr></thead>
+        <tbody>
+          <tr><td>Kyrie eleison（×3）</td><td>父（あるいは三位一体の神）</td><td>創造主への嘆願</td></tr>
+          <tr><td>Christe eleison（×3）</td><td>子イエス・キリスト</td><td>受肉し共に苦しむ救い主への嘆願</td></tr>
+          <tr><td>Kyrie eleison（×3）</td><td>父（あるいは聖霊を含む三位一体）</td><td>嘆願の確認・収束</td></tr>
+        </tbody>
+      </table>
+      <p>中間に "Christe"（キリスト）の呼称が挟まれることで、ギリシア語特有の対句構造——同じ語をめぐる円環的反復——が成立し、全体として三位一体への讃歌としての形を取ります。</p>
+
+      <hr>
+
+      <h3>音楽史における扱い</h3>
+      <p>たった2語の繰り返しという極小のテキストでありながら、Kyrieは作曲家にとって最大の音楽的自由が許される楽章でもあります。グレゴリオ聖歌では旋律的に技巧を凝らした<strong>メリスマ唱法</strong>（1音節に多数の音を当てる）が特徴的で、バッハの《ミサ曲 ロ短調》やモーツァルトの《レクイエム》など多くの大作曲家が、この短いテキストに荘重で長大な楽章を与えてきました。テキストの短さと音楽的扱いの大きさの対比は、Kyrieが「内容」よりも「祈りの姿勢そのもの」を体現するテキストであることを示しています。</p>
+    </div>
+  </section>
+
+  <!-- ===================== GLORIA ===================== -->
+  <section class="piece" id="gloria">
+    <div class="piece-title">II. Gloria</div>
+    <div class="piece-subtitle">栄光の讃歌 — Gloria in excelsis Deo</div>
+    <main id="content-gloria"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置と起源</h3>
+      <p>Gloriaは「大栄光の讃歌（Doxologia Magna）」と呼ばれ、ミサの開祭部、Kyrieの後に置かれます（待降節・四旬節などの悔悛的季節を除く）。冒頭の "Gloria in excelsis Deo"（いと高きところには神に栄光）は<strong>ルカによる福音書2章14節</strong>、ベツレヘムの羊飼いたちに天使が告げた言葉そのものです。</p>
+      <blockquote>「いと高きところには栄光、神にあれ。地には平和、神に喜ばれる人にあれ」（ルカ2:14）</blockquote>
+      <p>この天使の歌に始まり、テキストはその後、教会が独自に書き加えた賛美・嘆願・三位一体への栄唱という長い詩文として展開していきます。元来は4世紀頃のギリシア語讃歌（朝の祈りの讃歌）に起源を持ち、6世紀頃にはローマの主教（教皇）がミサで用いる権限を持つテキストとして定着し、後に司祭一般に拡大されました。</p>
+
+      <hr>
+
+      <h3>テキストの三部構造</h3>
+      <table>
+        <thead><tr><th>部分</th><th>内容</th><th>機能</th></tr></thead>
+        <tbody>
+          <tr><td>① 賛美（Laudamus）</td><td>「主を崇め、主をあがめ、主を拝み…」</td><td>神への直接的な讃美の連続</td></tr>
+          <tr><td>② キリストへの嘆願（Qui tollis）</td><td>「世の罪を除く者よ、われらを憐れめ」</td><td>受肉した神の子羊への嘆願</td></tr>
+          <tr><td>③ 三位一体の栄唱（Quoniam / Cum Sancto Spiritu）</td><td>「ただひとり聖なる者…」</td><td>父・子・聖霊への帰一</td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+
+      <h3>前半 ― 賛美の連続（動詞の積み重ね）</h3>
+      <p>"Laudamus te, benedicimus te, adoramus te, glorificamus te"（あなたを称え、あなたを祝し、あなたを拝し、あなたを崇める）という<strong>四つの動詞の畳みかけ</strong>は、古代修辞法の<strong>累積法（accumulatio）</strong>の典型例であり、言葉を尽くしても言い表せない神への賛美を、動詞の積層によって表現しようとする試みです。これに続く"gratias agimus tibi propter magnam gloriam tuam"（あなたの大いなる栄光のために感謝します）は、神への感謝が功績への報酬ではなく、神の本質である栄光それ自体への応答であることを明示しています。</p>
+
+      <hr>
+
+      <h3>中盤 ― キリスト論的中心</h3>
+      <p>"Domine Deus, Agnus Dei, Filius Patris"（主なる神、神の子羊、父の御子）という呼称の連続は、Gloriaの中心がキリスト論にあることを示します。とりわけ"Qui tollis peccata mundi"（世の罪を除く者よ）は<strong>ヨハネ福音書1章29節</strong>、洗礼者ヨハネがイエスを指して言った言葉に直接由来します。</p>
+      <blockquote>「見よ、世の罪を取り除く神の子羊だ」（ヨハネ1:29）</blockquote>
+      <p>この句が二度（"miserere nobis"、"suscipe deprecationem nostram"）繰り返される構造は、十字架の犠牲（贖罪）への嘆願を強調する典礼的反復です。神の子羊（Agnus Dei）というキリスト称号は、旧約の犠牲祭儀（出エジプト記の過越の子羊、イザヤ書53章の苦難の僕）を踏まえた、贖いの神学の核心的イメージです。</p>
+
+      <hr>
+
+      <h3>後半 ― 三位一体の栄唱への帰結</h3>
+      <p>"Quoniam tu solus Sanctus"（あなたのみ聖なる者であるゆえに）以下は、賛美の言葉が最終的に三位一体の定式へと収束していく部分です。"Cum Sancto Spiritu, in gloria Dei Patris"（聖霊とともに、父なる神の栄光のうちに）という結句で、Gloria全体は父・子・聖霊の三者への讃歌として完結します。末尾の"Amen"は、会衆全体がこの讃歌に同意し封印する応答です。</p>
+
+      <hr>
+
+      <h3>典礼暦における扱い</h3>
+      <p>Gloriaは祝祭的な性格を持つため、<strong>待降節と四旬節</strong>（悔悛の季節）には原則として省略されます。この省略は、教会がGloriaを単なる定型文ではなく「祝祭の喜びそのものの表現」として扱っていることの証です。クリスマス・イースターなど祝日のミサでGloriaが復活する時、会衆はその喜びの大きさをテキストの不在と再臨という形で体感することになります。</p>
+    </div>
+  </section>
+
+  <!-- ===================== CREDO ===================== -->
+  <section class="piece" id="credo">
+    <div class="piece-title">III. Credo</div>
+    <div class="piece-subtitle">信仰宣言 — Credo in unum Deum（ニケア・コンスタンティノポリス信条）</div>
+    <main id="content-credo"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置と性格</h3>
+      <p>Credo（信仰宣言）はミサ曲の中で唯一、<strong>信仰の教義内容そのもの</strong>を語るテキストです。他の楽章（Kyrie, Gloria, Sanctus, Agnus Dei）が祈りや讃美の言葉であるのに対し、Credoは「私は信じる」という<strong>命題的な信仰告白</strong>として構成されています。用いられるのは<strong>ニケア・コンスタンティノポリス信条</strong>（381年に確定）であり、これは教会史上最も重要な教義文書の一つです。</p>
+
+      <hr>
+
+      <h3>歴史的背景 ― 公会議と異端論争</h3>
+      <p>この信条は単独で書かれたものではなく、4世紀の激しい教義論争——特に<strong>アリウス主義</strong>（キリストは父より創造された存在であり父と同質ではないとする説）への反論として形成されました。</p>
+      <table>
+        <thead><tr><th>公会議</th><th>年</th><th>決定事項</th></tr></thead>
+        <tbody>
+          <tr><td>第1ニケア公会議</td><td>325年</td><td>キリストは父と「同質（ホモウシオス）」であると規定。アリウス主義を異端と断定</td></tr>
+          <tr><td>第1コンスタンティノポリス公会議</td><td>381年</td><td>聖霊の神性を明記し、信条を現在の形に拡張・確定</td></tr>
+        </tbody>
+      </table>
+      <p>"Deum de Deo, lumen de lumine, Deum verum de Deo vero"（神よりの神、光よりの光、まことの神よりのまことの神）や"consubstantialem Patri"（父と同質なる者）という反復的な強調表現は、まさにこのアリウス論争への直接的な応答として書かれた箇所です。一見冗長に見える言い回しの背後には、教義をめぐる命がけの論争の歴史があります。</p>
+
+      <hr>
+
+      <h3>テキストの三部構造（三位一体的構成）</h3>
+      <table>
+        <thead><tr><th>部分</th><th>主題</th><th>中心句</th></tr></thead>
+        <tbody>
+          <tr><td>第1部</td><td>父（創造主）への信仰</td><td>Credo in unum Deum, Patrem omnipotentem...</td></tr>
+          <tr><td>第2部</td><td>子（キリスト）への信仰 — 受肉・受難・復活</td><td>Et incarnatus est... Crucifixus... Et resurrexit...</td></tr>
+          <tr><td>第3部</td><td>聖霊・教会・終末への信仰</td><td>Credo in Spiritum Sanctum... unam sanctam catholicam et apostolicam Ecclesiam... vitam venturi saeculi</td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+
+      <h3>核心 ― 受肉の神学（Et incarnatus est）</h3>
+      <p>テキスト全体の中で音楽的にも神学的にも最も重視されるのが"Et incarnatus est de Spiritu Sancto ex Maria Virgine, et homo factus est"（聖霊によりて御身を受け、おとめマリアより人となられた）の一節です。これは<strong>受肉（インカルナーティオ）</strong>——神が人間の歴史の中に介入し、肉体を持った存在として現れたという教義——を簡潔に定式化したものです。多くの作曲家（バッハ、ベートーヴェン、モーツァルトなど）がこの一節に特に荘重・静謐な音楽を与えており、信条全体の音楽的「中心点」として扱われる伝統があります。</p>
+      <p>続く"Crucifixus etiam pro nobis"（私たちのために十字架につけられ）の"pro nobis"（私たちのために）という前置詞句は、キリストの死が単なる歴史的事実ではなく<strong>代理的・贖罪的な出来事</strong>であることを明示する、教義上もっとも重要な一語です。</p>
+
+      <hr>
+
+      <h3>聖書典拠</h3>
+      <p>信条の各句は、新約聖書の様々な箇所を凝縮した教義的定式です。</p>
+      <ul>
+        <li>"sedet ad dexteram Patris"（父の右に座しておられる）— 詩篇110:1、マルコ16:19</li>
+        <li>"iterum venturus est cum gloria, judicare vivos et mortuos"（栄光のうちに再び来られ、生者と死者を裁かれる）— マタイ25章、使徒1:11</li>
+        <li>"cujus regni non erit finis"（その統治には終わりがない）— ルカ1:33（受胎告知での天使の言葉）</li>
+        <li>"expecto resurrectionem mortuorum"（死者の復活を待ち望みます）— コリント前15章</li>
+      </ul>
+
+      <hr>
+
+      <h3>音楽史における扱いの特殊性</h3>
+      <p>Credoはミサ曲の中で最も長いテキストであるため、作曲上の大きな課題となってきました。バッハの《ミサ曲 ロ短調》ではCredo全体が9つの独立した楽章に分割され、"Et incarnatus est"は別個の楽章として極めて精緻に書かれています。一方、テキストの長さゆえに歴史的には<strong>複数のテキストを同時に異なる声部で歌わせる（テレスコーピング）</strong>という、現在では教会音楽として問題視される手法が用いられた時代もありました。Credoは「信仰の内容を音楽でいかに語るか」という、ミサ曲作曲における最大の挑戦のひとつです。</p>
+    </div>
+  </section>
+
+  <!-- ===================== SANCTUS ===================== -->
+  <section class="piece" id="sanctus">
+    <div class="piece-title">IV. Sanctus</div>
+    <div class="piece-subtitle">三聖の讃歌 — Sanctus, Sanctus, Sanctus</div>
+    <main id="content-sanctus"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置</h3>
+      <p>Sanctusはミサの中心部、<strong>奉献文（Eucharistic Prayer / Canon）</strong>の冒頭に置かれる讃歌です。司祭が「聖なる御父よ…」と奉献の祈りを始める直前、会衆が天使の歌に声を合わせる形で歌われます。これは典礼の中で最も古い起源を持つテキストの一つで、3世紀のヒッポリュトスの『使徒伝承』にすでにその痕跡が見られ、4〜5世紀には東西教会双方の聖体礼儀に広く定着していました。</p>
+
+      <hr>
+
+      <h3>聖書典拠 ― イザヤの幻視</h3>
+      <p>テキストの核心"Sanctus, Sanctus, Sanctus, Dominus Deus Sabaoth"（聖なるかな、聖なるかな、聖なるかな、万軍の主）は、<strong>イザヤ書6章3節</strong>の直接引用です。</p>
+      <blockquote>「聖なる、聖なる、聖なる、万軍の主。その栄光は全地に満つ」（イザヤ6:3、セラフィムの歌）</blockquote>
+      <p>これは預言者イザヤが神殿で見た幻視——主が高く挙げられた御座に座し、セラフィム（火の天使）たちがこの三重の讃歌を歌う場面——に由来します。「聖なる」という語の<strong>三度の反復</strong>は、ヘブライ語の修辞法における最上級の強調表現（最大級の強調は三回繰り返すことで表される）であり、同時に後の教会によって<strong>三位一体への暗示</strong>として読み込まれるようになりました。</p>
+
+      <hr>
+
+      <h3>「万軍の主」という称号</h3>
+      <p>"Dominus Deus Sabaoth"の"Sabaoth"はヘブライ語"צבאות"（tsevaot, 諸々の軍勢）のラテン語音訳で、「万軍の主」と訳されます。元来は天の星々や天使の軍団を率いる神という、戦闘的・宇宙的な主権のイメージを担う称号でした。Sanctusがこの古い軍事的称号を保持し続けていることは、礼拝の場が単なる人間的な集会ではなく、<strong>天上の礼拝（天使たちの典礼）に地上の教会が参与する出来事</strong>であるという理解を反映しています。</p>
+
+      <hr>
+
+      <h3>後半 ― ホサナと棕櫚の主日</h3>
+      <p>"Pleni sunt caeli et terra gloria tua"（天も地もあなたの栄光に満つ）はイザヤの幻視のテキストを教会が拡張した句で、神の栄光が天上のみならず地上にも遍満していることを宣言します。続く"Benedictus qui venit in nomine Domini. Osanna in excelsis"（主の御名によって来られる者は祝されよ。いと高きところにオザンナ）は、<strong>マタイ福音書21章9節</strong>、エルサレム入城（棕櫚の主日）の際に群衆がイエスを迎えた歓呼の言葉そのものです。</p>
+      <blockquote>「ダビデの子にホサナ。主の名によって来られる方に、祝福があるように。いと高きところにホサナ」（マタイ21:9）</blockquote>
+      <p>このようにSanctusは、旧約（イザヤの幻視・天上の礼拝）と新約（エルサレム入城・地上に来られる主）という<strong>二つの時間軸を一つのテキストの中に併存させる</strong>構造を持っています。さらにこの"Benedictus"の句は、奉献文の途中（聖変化の前後）で独立して歌われる伝統が中世以降定着し、後述するBenedictusとして別個の楽章に分けられることになりました。</p>
+
+      <hr>
+
+      <h3>音楽的・神学的な意味</h3>
+      <p>Sanctusは「地上の教会が天使の合唱に声を合わせる」という典礼神学を音楽的に体現する楽章です。多くのミサ曲でSanctusは荘重なファンファーレ的な響きをもって開始され（特に"Sanctus"の三連続部分）、これは黙示録4章8節に描かれる、四つの生き物が昼夜休みなく歌う"聖なる、聖なる、聖なる"という天上礼拝のイメージとも共鳴します。Sanctusは、地上の典礼が単独の儀式ではなく、終わりなき天上の礼拝に時間を超えて連なっているという神学的確信の表現です。</p>
+    </div>
+  </section>
+
+  <!-- ===================== BENEDICTUS ===================== -->
+  <section class="piece" id="benedictus">
+    <div class="piece-title">V. Benedictus</div>
+    <div class="piece-subtitle">祝福の歌 — Benedictus qui venit</div>
+    <main id="content-benedictus"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置 ― Sanctusからの分離</h3>
+      <p>Benedictusは本来Sanctusのテキストの後半部分であり、独立した楽章ではありませんでした。しかし中世以降、奉献文の中で<strong>聖変化（パンとぶどう酒がキリストの体と血になるとされる瞬間）</strong>の前後に時間的な区切りが生じたため、Sanctus前半を聖変化の<em>前</em>に、Benedictus（"Benedictus qui venit..."以下）を聖変化の<em>後</em>に歌うという形式が確立しました。多声音楽（ポリフォニー）のミサ曲では、しばしばSanctusとBenedictusが別個の楽章として作曲されるのはこのためです。</p>
+
+      <hr>
+
+      <h3>聖書典拠</h3>
+      <p>"Benedictus qui venit in nomine Domini"（主の御名によって来られる方は祝されよ）は<strong>詩篇118篇26節</strong>に由来し、エルサレム入城の際に群衆がイエスに向けて歌った言葉として<strong>マタイ21:9、マルコ11:9、ルカ19:38、ヨハネ12:13</strong>すべての福音書に記録されています。</p>
+      <blockquote>「祝福あれ、主の名によって来られる方に。祝福あれ、来たるべきダビデの王国に」（マルコ11:9-10）</blockquote>
+      <p>続く"Osanna in excelsis"（いと高きところにオザンナ）の"Osanna"（ホサナ）はヘブライ語"הושיעה נא"（hoshi'ah na, 今救ってください）に由来する歓呼の言葉で、元来は嘆願であったものが時代を経て<strong>歓喜の讃辞</strong>として用いられるようになった語です。</p>
+
+      <hr>
+
+      <h3>神学的意味 ― 「来られる方」という現在性</h3>
+      <p><em>qui venit</em>（来られる方）という現在分詞の使用が示すのは、これが歴史上一度きりのエルサレム入城を回顧する言葉ではなく、<strong>ミサのその瞬間に、聖変化を通じてキリストが現実に到来する</strong>という典礼神学の表現であるという点です。聖変化の直後にこの句が置かれることで、二千年前のエルサレムでの出来事と、ミサが行われているまさにその瞬間とが、典礼的時間の中で重なり合います。Benedictusは歴史的引用でありながら、同時に<strong>「今ここで」起きていることへの讃歌</strong>として機能します。</p>
+
+      <hr>
+
+      <h3>音楽史における特徴</h3>
+      <p>Benedictusは独立楽章として扱われる場合、しばしばSanctusの壮大な響きとは対照的に、<strong>静かで内省的な音楽</strong>が与えられる伝統があります（独唱や少人数の声部による室内楽的な書法が多い）。これは聖変化という最も神秘的な瞬間の直後に置かれることに由来し、テキストの歓呼的な内容（ホサナ）と音楽の静謐さが対比をなすことも多く見られます。この対比自体が、聖体拝領を前にした会衆の<strong>畏れと喜びが同時に存在する心の状態</strong>を表していると解釈されています。</p>
+    </div>
+  </section>
+
+  <!-- ===================== AGNUS DEI ===================== -->
+  <section class="piece" id="agnusdei">
+    <div class="piece-title">VI. Agnus Dei</div>
+    <div class="piece-subtitle">神の子羊 — Agnus Dei, qui tollis peccata mundi</div>
+    <main id="content-agnusdei"></main>
+
+    <div class="commentary">
+      <div class="commentary-title">解説</div>
+
+      <h3>典礼上の位置</h3>
+      <p>Agnus Deiはミサ曲の終結部、<strong>聖体拝領（コムニオ）の直前</strong>に置かれる讃歌です。司祭がパンを割く所作（フラクツィオ）の間に歌われることから、元来は「パンを割く所作（フラクツィオ）のための歌」として発展しました。教皇セルギウス1世（在位687–701）が7世紀末にローマ典礼へ導入したとされ、現存する典礼テキストの中では比較的後発のものです。</p>
+
+      <hr>
+
+      <h3>聖書典拠 ― 神の子羊というキリスト称号</h3>
+      <p>"Agnus Dei, qui tollis peccata mundi"（神の子羊、世の罪を除きたまう者）は、Gloriaにも現れた句と同じく<strong>ヨハネ福音書1章29節</strong>、洗礼者ヨハネの言葉に由来します。</p>
+      <blockquote>「見よ、世の罪を取り除く神の子羊だ」（ヨハネ1:29）</blockquote>
+      <p>この称号の背後には、二つの旧約聖書的イメージが重なっています。</p>
+      <ul>
+        <li><strong>過越の子羊（出エジプト記12章）</strong>：エジプトでの最後の災いの夜、戸口に塗られた子羊の血が、死の使いから家族を守った。子羊の犠牲による「救い」のイメージ。</li>
+        <li><strong>苦難の僕（イザヤ書53章）</strong>：「彼は屠り場に向かう羊のように口を開かなかった」（イザヤ53:7）。沈黙して苦しみを受け入れる、代理的贖罪者のイメージ。</li>
+      </ul>
+      <p>さらに黙示録（特に5章・7章）では、屠られた子羊が天上の礼拝の中心に立つ姿が繰り返し描かれ、Agnus Deiの「子羊」が単なる過去の犠牲ではなく、<strong>今も生きて礼拝されている存在</strong>であることを示唆しています。</p>
+
+      <hr>
+
+      <h3>テキストの三重構造</h3>
+      <p>Agnus Deiは同一の呼びかけを3回繰り返しますが、最後の一語だけが変化する独特の構造を持ちます。</p>
+      <table>
+        <thead><tr><th>回</th><th>テキスト</th><th>結びの語</th></tr></thead>
+        <tbody>
+          <tr><td>1回目</td><td>Agnus Dei, qui tollis peccata mundi</td><td>miserere nobis（われらを憐れめ）</td></tr>
+          <tr><td>2回目</td><td>Agnus Dei, qui tollis peccata mundi</td><td>miserere nobis（われらを憐れめ）</td></tr>
+          <tr><td>3回目</td><td>Agnus Dei, qui tollis peccata mundi</td><td><strong>dona nobis pacem</strong>（われらに平安を与えよ）</td></tr>
+        </tbody>
+      </table>
+      <p>この構造はKyrieの三回反復と呼応しつつ、<strong>嘆願（miserere）から平安の付与（dona pacem）へという感情の弧</strong>を描きます。最後にだけ"pacem"（平安）という語が現れることで、ミサ全体が罪の告白（Kyrie）から始まり、平安の賜物（Agnus Dei）で閉じられるという円環構造が完成します。なお死者のためのミサ（レクイエム）では、最後の結びが"dona eis requiem"（彼らに永遠の休息を与えよ）に変化し、テキストの可変性そのものが文脈に応じた神学的調整を可能にしています。</p>
+
+      <hr>
+
+      <h3>聖体拝領との神学的結びつき</h3>
+      <p>この讃歌の直後、司祭は聖体を会衆に示しながら"Ecce Agnus Dei"（見よ、神の子羊）という言葉を発します（これも洗礼者ヨハネの言葉に基づく）。Agnus Deiが歌われている間、会衆は<strong>パンとぶどう酒として目に見える形で与えられる「神の子羊」</strong>を前にしており、テキストの内容（罪の除去・平安の賜物）が、まさにこれから受け取る聖体において具体的に実現されるという理解の中で歌われます。Agnus Deiは観念的な讃美ではなく、直後に続く行為（拝領）と一体化した、<strong>身体を伴う祈り</strong>です。</p>
+
+      <hr>
+
+      <h3>音楽史における扱い</h3>
+      <p>Agnus Deiはミサ曲全体を締めくくる楽章として、多くの作曲家が特別な重みを与えてきました。フォーレやデュリュフレの《レクイエム》ではこの楽章が静謐な慰めの頂点として書かれ、また戦争や災禍の時代に書かれたミサ曲（例：ブリテンの《戦争レクイエム》）では"dona nobis pacem"（われらに平安を）の句が、個人的な祈りを超えて<strong>人類全体への平和の懇願</strong>として強調される傾向があります。短いテキストの最後の一語"pacem"に込められる音楽的な重みは、ミサ曲というジャンル全体が目指す終着点を象徴しています。</p>
+    </div>
+  </section>
+
+  <div class="footer">
+    Missa — Kyrie · Gloria · Credo · Sanctus · Benedictus · Agnus Dei<br>
+    対訳・解説資料
+  </div>
+
+</div>
+
+<script>
+const dataKyrie = [
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+  { words:[["Christe","キリストよ","キリスト"],["eleison.","憐れんでください","憐れみ"]], jp:"キリストよ、憐れんでください。" },
+  { words:[["Christe","キリストよ","キリスト"],["eleison.","憐れんでください","憐れみ"]], jp:"キリストよ、憐れんでください。" },
+  { words:[["Christe","キリストよ","キリスト"],["eleison.","憐れんでください","憐れみ"]], jp:"キリストよ、憐れんでください。" },
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+  { words:[["Kyrie","主よ","主"],["eleison.","憐れんでください","憐れみ"]], jp:"主よ、憐れんでください。" },
+];
+
+const dataGloria = [
+  { words:[["Gloria","栄光","栄光"],["in","〜に","〜に"],["excelsis","いと高きところ","高い所"],["Deo.","神に","神"]], jp:"いと高きところには神に栄光。" },
+  { words:[["Et","そして","そして"],["in","〜に","〜に"],["terra","地に","地"],["pax","平和","平和"]], jp:"地には平和、" },
+  { words:[["hominibus","人々に","人々"],["bonae","良き","良い"],["voluntatis.","御心の","意志"]], jp:"善意の人々に。" },
+  { words:[["Laudamus","私たちは称えます","称える"],["te,","あなたを","あなた"]], jp:"あなたを称え、" },
+  { words:[["benedicimus","私たちは祝します","祝する"],["te,","あなたを","あなた"]], jp:"あなたを祝し、" },
+  { words:[["adoramus","私たちは拝します","拝する"],["te,","あなたを","あなた"]], jp:"あなたを拝み、" },
+  { words:[["glorificamus","私たちは崇めます","崇める"],["te.","あなたを","あなた"]], jp:"あなたを崇めます。" },
+  { words:[["Gratias","感謝を","感謝"],["agimus","私たちはします","行う"],["tibi","あなたに","あなた"]], jp:"あなたに感謝します、" },
+  { words:[["propter","〜のために","〜のため"],["magnam","大いなる","大きい"],["gloriam","栄光","栄光"],["tuam.","あなたの","あなたの"]], jp:"あなたの大いなる栄光のために。" },
+  { words:[["Domine","主よ","主"],["Deus,","神よ","神"],["Rex","王","王"],["caelestis,","天の","天の"]], jp:"主なる神、天の王よ、" },
+  { words:[["Deus","神","神"],["Pater","父","父"],["omnipotens.","全能の","全能の"]], jp:"全能の父なる神よ。" },
+  { words:[["Domine","主よ","主"],["Fili","御子","子"],["unigenite,","ひとり子の","ひとり子"],["Jesu","イエス","イエス"],["Christe.","キリストよ","キリスト"]], jp:"主・ひとり子よ、イエス・キリストよ。" },
+  { words:[["Domine","主","主"],["Deus,","神","神"],["Agnus","子羊","子羊"],["Dei,","神の","神の"]], jp:"主なる神、神の子羊、" },
+  { words:[["Filius","子","子"],["Patris.","父の","父の"]], jp:"父の御子よ。" },
+  { words:[["Qui","〜する者","〜する者"],["tollis","除く","除く"],["peccata","罪を","罪"],["mundi,","世の","世"]], jp:"世の罪を除く者よ、" },
+  { words:[["miserere","憐れんでください","憐れみ"],["nobis.","私たちを","私たち"]], jp:"私たちを憐れんでください。" },
+  { words:[["Qui","〜する者","〜する者"],["tollis","除く","除く"],["peccata","罪を","罪"],["mundi,","世の","世"]], jp:"世の罪を除く者よ、" },
+  { words:[["suscipe","受け入れてください","受け入れる"],["deprecationem","嘆願を","嘆願"],["nostram.","私たちの","私たち"]], jp:"私たちの嘆願をお受け入れください。" },
+  { words:[["Qui","〜する者","〜する者"],["sedes","座する","座る"],["ad","〜に","〜に"],["dexteram","右に","右"],["Patris,","父の","父"]], jp:"父の右に座する者よ、" },
+  { words:[["miserere","憐れんでください","憐れみ"],["nobis.","私たちを","私たち"]], jp:"私たちを憐れんでください。" },
+  { words:[["Quoniam","なぜなら","なぜなら"],["tu","あなたが","あなた"],["solus","ただひとり","ただひとり"],["Sanctus.","聖なる者である","聖なる"]], jp:"あなたのみ聖なる者であるゆえに。" },
+  { words:[["Tu","あなたが","あなた"],["solus","ただひとり","ただひとり"],["Dominus.","主である","主"]], jp:"あなたのみ主であられる。" },
+  { words:[["Tu","あなたが","あなた"],["solus","ただひとり","ただひとり"],["Altissimus,","最も高き者である","最も高い"]], jp:"あなたのみ最も高き者であられる、" },
+  { words:[["Jesu","イエス","イエス"],["Christe.","キリストよ","キリスト"]], jp:"イエス・キリストよ。" },
+  { words:[["Cum","〜とともに","〜とともに"],["Sancto","聖なる","聖なる"],["Spiritu,","霊と","霊"]], jp:"聖霊とともに、" },
+  { words:[["in","〜のうちに","〜のうちに"],["gloria","栄光","栄光"],["Dei","神の","神"],["Patris.","父の","父"]], jp:"父なる神の栄光のうちに。" },
+  { words:[["Amen.","アーメン","真に・然り"]], jp:"アーメン。" },
+];
+
+const dataCredo = [
+  { stanza: "第一部　父（創造主）への信仰" },
+  { words:[["Credo","私は信じます","信じる"],["in","〜を","〜を"],["unum","唯一の","唯一の"],["Deum,","神を","神"]], jp:"私は唯一の神を信じます、" },
+  { words:[["Patrem","父を","父"],["omnipotentem,","全能の","全能の"]], jp:"全能の父を、" },
+  { words:[["factorem","創造者を","創造者"],["caeli","天の","天"],["et","と","と"],["terrae,","地の","地"]], jp:"天と地の造り主を、" },
+  { words:[["visibilium","見えるものの","見える"],["omnium","すべての","すべての"],["et","と","と"],["invisibilium.","見えないものの","見えない"]], jp:"見えるものと見えないものすべての。" },
+
+  { stanza: "第二部　子（キリスト）への信仰" },
+  { words:[["Et","そして","そして"],["in","〜を","〜を"],["unum","唯一の","唯一の"],["Dominum","主を","主"],["Jesum","イエス","イエス"],["Christum,","キリストを","キリスト"]], jp:"そして唯一の主、イエス・キリストを信じます、" },
+  { words:[["Filium","御子を","子"],["Dei","神の","神"],["unigenitum.","ひとり子なる","ひとり子"]], jp:"神のひとり子を。" },
+  { words:[["Et","そして","そして"],["ex","〜より","〜より"],["Patre","父より","父"],["natum","生まれた","生まれた"]], jp:"そして父より生まれ給う、" },
+  { words:[["ante","〜より前に","〜の前"],["omnia","すべての","すべて"],["saecula.","世々に","時代"]], jp:"すべての世々に先立って。" },
+  { words:[["Deum","神","神"],["de","〜よりの","〜より"],["Deo,","神","神"],["lumen","光","光"],["de","〜よりの","〜より"],["lumine,","光","光"]], jp:"神よりの神、光よりの光、" },
+  { words:[["Deum","神","神"],["verum","まことの","まことの"],["de","〜よりの","〜より"],["Deo","神","神"],["vero.","まことの","まことの"]], jp:"まことの神よりのまことの神。" },
+  { words:[["Genitum,","生まれた者であり","生まれた"],["non","〜ではない","〜ではない"],["factum,","造られた者","造られた"]], jp:"造られたのではなく、生まれた者、" },
+  { words:[["consubstantialem","同質なる者である","同質"],["Patri:","父と","父"]], jp:"父と同質なる者です。" },
+  { words:[["per","〜によって","〜によって"],["quem","その者","その者"],["omnia","すべては","すべて"],["facta","造られた","造られた"],["sunt.","のである","ある"]], jp:"その方によってすべてのものが造られました。" },
+  { words:[["Qui","その方は","その方"],["propter","〜のために","〜のため"],["nos","私たちの","私たち"],["homines","人間の","人間"]], jp:"私たち人間のために、" },
+  { words:[["et","また","また"],["propter","〜のために","〜のため"],["nostram","私たちの","私たちの"],["salutem","救いの","救い"]], jp:"また私たちの救いのために、" },
+  { words:[["descendit","下られた","下る"],["de","〜から","〜から"],["caelis.","天","天"]], jp:"天より下られました。" },
+  { words:[["Et","そして","そして"],["incarnatus","肉体を受けた","肉体を受けた"],["est","〜である","〜である"],["de","〜によって","〜によって"],["Spiritu","霊","霊"],["Sancto","聖なる","聖なる"]], jp:"そして聖霊によって肉体を受け、" },
+  { words:[["ex","〜より","〜より"],["Maria","マリア","マリア"],["Virgine:","おとめ","おとめ"]], jp:"おとめマリアより、" },
+  { words:[["Et","そして","そして"],["homo","人","人"],["factus","成った","成った"],["est.","のである","ある"]], jp:"人となられました。" },
+  { words:[["Crucifixus","十字架につけられた","十字架"],["etiam","また","また"],["pro","〜のために","〜のため"],["nobis:","私たちの","私たち"]], jp:"私たちのために十字架にもつけられ、" },
+  { words:[["sub","〜のもとで","〜のもと"],["Pontio","ポンティウス","ポンティウス"],["Pilato","ピラトゥス","ピラト"],["passus,","苦しみを受けた","苦しみ"]], jp:"ポンティウス・ピラトのもとで苦しみを受け、" },
+  { words:[["et","そして","そして"],["sepultus","葬られた","葬られた"],["est.","のである","ある"]], jp:"葬られました。" },
+  { words:[["Et","そして","そして"],["resurrexit","復活した","復活する"],["tertia","三日目に","三日目"],["die,","日に","日"]], jp:"そして三日目に復活されました、" },
+  { words:[["secundum","〜に従って","〜に従って"],["Scripturas.","聖書に","聖書"]], jp:"聖書に記されているとおりに。" },
+  { words:[["Et","そして","そして"],["ascendit","昇られた","昇る"],["in","〜に","〜に"],["caelum:","天に","天"]], jp:"そして天に昇られ、" },
+  { words:[["sedet","座しておられる","座る"],["ad","〜に","〜に"],["dexteram","右に","右"],["Patris.","父の","父"]], jp:"父の右に座しておられます。" },
+  { words:[["Et","そして","そして"],["iterum","再び","再び"],["venturus","来られるであろう","来る"],["est","〜である","〜である"],["cum","〜とともに","〜とともに"],["gloria,","栄光","栄光"]], jp:"そして栄光のうちに再び来られ、" },
+  { words:[["judicare","裁くために","裁く"],["vivos","生きている者を","生者"],["et","と","と"],["mortuos:","死んだ者を","死者"]], jp:"生者と死者とを裁かれます。" },
+  { words:[["cujus","その","その"],["regni","統治の","統治"],["non","〜ない","〜ない"],["erit","あるだろう","ある"],["finis.","終わりが","終わり"]], jp:"その統治には終わりがありません。" },
+
+  { stanza: "第三部　聖霊・教会・終末への信仰" },
+  { words:[["Et","そして","そして"],["in","〜を","〜を"],["Spiritum","霊を","霊"],["Sanctum,","聖なる","聖なる"]], jp:"そして聖霊を信じます、" },
+  { words:[["Dominum","主であり","主"],["et","かつ","かつ"],["vivificantem:","命を与える者である","命を与える"]], jp:"主であり、また命を与える方を。" },
+  { words:[["qui","この方は","この方"],["ex","〜より","〜より"],["Patre","父と","父"],["Filioque","御子とより","子もまた"],["procedit.","出られる","出る"]], jp:"父と御子より出られる方です。" },
+  { words:[["Qui","この方は","この方"],["cum","〜とともに","〜とともに"],["Patre","父","父"],["et","と","と"],["Filio","御子","子"]], jp:"父と御子とともに、" },
+  { words:[["simul","ともに","ともに"],["adoratur","拝され","拝する"],["et","かつ","かつ"],["conglorificatur:","ともに崇められる","ともに崇める"]], jp:"ともに拝され、ともに崇められる方です。" },
+  { words:[["qui","この方は","この方"],["locutus","語られた","語る"],["est","〜である","〜である"],["per","〜を通して","〜を通して"],["Prophetas.","預言者たちを","預言者"]], jp:"預言者たちを通して語られた方です。" },
+  { words:[["Et","そして","そして"],["unam,","唯一の","唯一の"],["sanctam,","聖なる","聖なる"]], jp:"そして唯一・聖なる、" },
+  { words:[["catholicam","普遍の","普遍の"],["et","かつ","かつ"],["apostolicam","使徒継承の","使徒継承の"],["Ecclesiam.","教会を","教会"]], jp:"普遍的・使徒継承の教会を信じます。" },
+  { words:[["Confiteor","私は告白します","告白する"],["unum","唯一の","唯一の"],["baptisma","洗礼を","洗礼"]], jp:"私は唯一の洗礼を告白します、" },
+  { words:[["in","〜のための","〜のため"],["remissionem","赦しの","赦し"],["peccatorum.","罪の","罪"]], jp:"罪の赦しのための洗礼を。" },
+  { words:[["Et","そして","そして"],["expecto","私は待ち望みます","待ち望む"],["resurrectionem","復活を","復活"],["mortuorum.","死者の","死者"]], jp:"そして死者の復活を待ち望みます。" },
+  { words:[["Et","そして","そして"],["vitam","命を","命"],["venturi","来るべき","来るべき"],["saeculi.","世の","世"],["Amen.","アーメン","真に・然り"]], jp:"そして来るべき世の命を。アーメン。" },
+];
+
+const dataSanctus = [
+  { words:[["Sanctus,","聖なるかな","聖なる"],["Sanctus,","聖なるかな","聖なる"],["Sanctus,","聖なるかな","聖なる"]], jp:"聖なるかな、聖なるかな、聖なるかな、" },
+  { words:[["Dominus","主","主"],["Deus","神","神"],["Sabaoth.","万軍の","万軍"]], jp:"万軍の主なる神。" },
+  { words:[["Pleni","満ちている","満ちる"],["sunt","〜である","ある"],["caeli","天は","天"],["et","と","と"],["terra","地は","地"]], jp:"天も地も満ちている、" },
+  { words:[["gloria","栄光に","栄光"],["tua.","あなたの","あなたの"]], jp:"あなたの栄光に。" },
+  { words:[["Hosanna","ホサナ","ホサナ（救いを）"],["in","〜に","〜に"],["excelsis.","いと高きところ","高い所"]], jp:"いと高きところにホサナ。" },
+];
+
+const dataBenedictus = [
+  { words:[["Benedictus","祝されよ","祝された"],["qui","〜する者は","〜する者"],["venit","来る","来る"]], jp:"来られる方は祝されよ、" },
+  { words:[["in","〜によって","〜によって"],["nomine","名","名"],["Domini.","主の","主"]], jp:"主の御名によって。" },
+  { words:[["Hosanna","ホサナ","ホサナ（救いを）"],["in","〜に","〜に"],["excelsis.","いと高きところ","高い所"]], jp:"いと高きところにホサナ。" },
+];
+
+const dataAgnusDei = [
+  { words:[["Agnus","子羊","子羊"],["Dei,","神の","神"]], jp:"神の子羊、" },
+  { words:[["qui","〜する者","〜する者"],["tollis","除く","除く"],["peccata","罪を","罪"],["mundi:","世の","世"]], jp:"世の罪を除く者よ、" },
+  { words:[["miserere","憐れんでください","憐れみ"],["nobis.","私たちを","私たち"]], jp:"私たちを憐れんでください。" },
+  { words:[["Agnus","子羊","子羊"],["Dei,","神の","神"]], jp:"神の子羊、" },
+  { words:[["qui","〜する者","〜する者"],["tollis","除く","除く"],["peccata","罪を","罪"],["mundi:","世の","世"]], jp:"世の罪を除く者よ、" },
+  { words:[["miserere","憐れんでください","憐れみ"],["nobis.","私たちを","私たち"]], jp:"私たちを憐れんでください。" },
+  { words:[["Agnus","子羊","子羊"],["Dei,","神の","神"]], jp:"神の子羊、" },
+  { words:[["qui","〜する者","〜する者"],["tollis","除く","除く"],["peccata","罪を","罪"],["mundi:","世の","世"]], jp:"世の罪を除く者よ、" },
+  { words:[["dona","与えてください","与える"],["nobis","私たちに","私たち"],["pacem.","平安を","平安"]], jp:"私たちに平安を与えてください。" },
+];
+
+function render(data, containerId) {
+  const content = document.getElementById(containerId);
+  let stanzaEl = null;
+  let stanzaIndex = 0;
+
+  data.forEach(item => {
+    if (item.stanza) {
+      stanzaIndex++;
+      stanzaEl = document.createElement('div');
+      stanzaEl.className = 'stanza';
+      stanzaEl.style.animationDelay = (stanzaIndex * 0.15) + 's';
+      const hdr = document.createElement('div');
+      hdr.className = 'stanza-header';
+      hdr.innerHTML = `<span class="stanza-num">${item.stanza}</span><div class="stanza-rule"></div>`;
+      stanzaEl.appendChild(hdr);
+      content.appendChild(stanzaEl);
+      return;
+    }
+
+    if (!stanzaEl) {
+      stanzaEl = document.createElement('div');
+      stanzaEl.className = 'stanza';
+      content.appendChild(stanzaEl);
+    }
+
+    const block = document.createElement('div');
+    block.className = 'line-block';
+    const lineRow = document.createElement('div');
+    lineRow.className = 'line-row';
+    const wordRow = document.createElement('div');
+    wordRow.className = 'word-row';
+
+    item.words.forEach(([orig, mean]) => {
+      const unit = document.createElement('div');
+      unit.className = 'word-unit';
+      unit.innerHTML =
+        `<span class="w-orig">${orig}</span>` +
+        `<span class="w-mean">${mean}</span>`;
+      wordRow.appendChild(unit);
+    });
+
+    const trans = document.createElement('span');
+    trans.className = 'trans-text';
+    trans.textContent = item.jp;
+
+    lineRow.appendChild(wordRow);
+    lineRow.appendChild(trans);
+    block.appendChild(lineRow);
+    stanzaEl.appendChild(block);
+  });
+}
+
+render(dataKyrie, 'content-kyrie');
+render(dataGloria, 'content-gloria');
+render(dataCredo, 'content-credo');
+render(dataSanctus, 'content-sanctus');
+render(dataBenedictus, 'content-benedictus');
+render(dataAgnusDei, 'content-agnusdei');
+</script>
+</body>
+</html>
