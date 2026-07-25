@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドイツ語歌唱のコツ — 合唱団のための発音・発声メモ</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d342a;
+    --ink-light: #7a6d62;
+    --ink-faint: #b8ada4;
+    --accent: #8b4a2a;
+    --accent-soft: #c4896a;
+    --paper: #f5f0e8;
+    --paper-warm: #ede6d8;
+    --rule: #d4c9bc;
+    --blue-gloss: #3a5a7c;
+    --blue-muted: #6a8aac;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Serif JP', serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 27px,
+        rgba(180,160,140,0.07) 27px,
+        rgba(180,160,140,0.07) 28px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 48px 80px;
+  }
+
+  .piece-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--rule);
+    position: relative;
+  }
+  .piece-title::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--accent-soft);
+    margin-top: 10px;
+  }
+  .piece-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 32px;
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 28px;
+    padding: 6px 20px;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-light);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .print-btn:hover { border-color: var(--accent-soft); color: var(--accent); }
+
+  .backlink {
+    display: inline-block;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 12.5px;
+    color: var(--blue-gloss);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--blue-muted);
+    margin-bottom: 24px;
+  }
+  .backlink:hover { color: var(--accent); }
+
+  /* ── essay base ── */
+  .essay {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 2px solid var(--rule);
+  }
+  .essay-header {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .essay-section { margin-bottom: 34px; }
+  .essay-section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink-mid);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .essay-body {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.95;
+  }
+  .essay-body + .essay-body { margin-top: 10px; }
+
+  /* ── section intro line with theme number ── */
+  .theme-lead {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+
+  /* ── table of contents ── */
+  .toc {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 20px 24px;
+  }
+  .toc-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+  .toc-list li a {
+    color: var(--blue-gloss);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--blue-muted);
+    transition: color 0.15s;
+  }
+  .toc-list li a:hover { color: var(--accent); }
+  .toc-num {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-right: 6px;
+  }
+
+  /* ── intro note ── */
+  .rule-box {
+    background: var(--paper-warm);
+    border-left: 3px solid var(--accent-soft);
+    padding: 14px 20px;
+    margin: 14px 0 20px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 2.0;
+  }
+  .rule-box strong {
+    font-weight: 500;
+    color: var(--accent);
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  /* ── tip cards ── */
+  .tip {
+    margin: 0 0 16px;
+    padding: 15px 20px 16px;
+    background: rgba(255,252,246,0.6);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    position: relative;
+  }
+  .tip::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 14px; bottom: 14px;
+    width: 3px;
+    background: var(--accent-soft);
+    border-radius: 3px;
+  }
+  .tip-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+  .tip-title .tag {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-weight: 400;
+    margin-left: 6px;
+  }
+  .tip-body {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.95;
+  }
+
+  /* German example words & highlights */
+  .w {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .essay-body mark, .tip-body mark {
+    background: rgba(139,74,42,0.10);
+    color: var(--accent);
+    padding: 0 2px;
+    font-style: normal;
+    border-radius: 1px;
+  }
+  .arrow {
+    font-family: 'EB Garamond', serif;
+    color: var(--accent-soft);
+    padding: 0 3px;
+  }
+
+  /* ── quick-reference table ── */
+  .check-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 8px;
+    font-size: 12.5px;
+  }
+  .check-table th {
+    font-family: 'EB Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-weight: 500;
+    padding: 5px 9px 7px;
+    border-bottom: 1.5px solid var(--rule);
+    text-align: left;
+  }
+  .check-table td {
+    padding: 8px 9px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(212,201,188,0.45);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+  .check-table tr:last-child td { border-bottom: none; }
+  .check-table tr:hover td { background: rgba(139,74,42,0.025); }
+  .check-table .cd-char {
+    font-family: 'EB Garamond', serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    width: 108px;
+  }
+  .check-table .cd-wrong {
+    color: #9a4a3a;
+    font-size: 11.5px;
+    width: 150px;
+  }
+  .check-table .cd-right { color: var(--blue-gloss); font-weight: 400; }
+
+  .foot {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    line-height: 1.9;
+  }
+
+  /* ── print ── */
+  @media print {
+    :root {
+      --ink: #000; --ink-mid: #000; --ink-light: #000; --ink-faint: #000;
+      --accent: #000; --accent-soft: #000; --rule: #000;
+      --blue-gloss: #000; --blue-muted: #000;
+    }
+    @page { size: A4 portrait; margin: 10mm 13mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: white !important; }
+    body::before { display: none; }
+    .print-btn, .backlink { display: none; }
+    .page { max-width: 100%; padding: 0; }
+    .piece-title { font-size: 20px; }
+    .essay-section { margin-bottom: 5mm; }
+    .essay-section-title { font-size: 13px; }
+    .essay-body, .tip-body { font-size: 9px; line-height: 1.7; }
+    .tip { padding: 6px 12px; margin-bottom: 3mm; break-inside: avoid; }
+    .rule-box { font-size: 8.5px; padding: 5px 9px; margin: 3mm 0; }
+    .toc { display: none; }
+    .check-table { font-size: 8px; }
+    .check-table th { font-size: 7px; padding: 2px 4px 3px; }
+    .check-table td { padding: 3px 4px; }
+  }
+
+  /* ── mobile ── */
+  @media (max-width: 600px) {
+    .page { padding: 32px 20px 48px; }
+    .piece-title { font-size: 22px; }
+    .check-table .cd-wrong { width: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <button class="print-btn" onclick="window.print()">印刷 / A4 で保存</button>
+
+  <div class="piece-title">ドイツ語歌唱のコツ</div>
+  <div class="piece-subtitle">合唱団の練習音源から抽出した、発音・発声に関する指摘事項の整理版</div>
+
+  <a class="backlink" href="index.html">← ドキュメント一覧へ戻る</a>
+
+  <div class="rule-box">
+    <strong>このメモについて</strong><br>
+    合唱団の練習音源6つを分析し、「ドイツ語歌唱時の発音・発声に関する指摘事項」として書き出された内容を、実践で活かせるよう<strong>4つのテーマ</strong>に整理したものです。各項目は関連するテクニックごとにまとめてあり、練習前に一読して意識するポイントとして使えます。IPA記号や文字ごとの基本ルールは<a class="backlink" style="margin:0;" href="GermanPronunciationGuide.html">「ドイツ語発音ガイド」</a>を併せてご参照ください。
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">4つのテーマ</div>
+    <ul class="toc-list">
+      <li><span class="toc-num">1.</span><a href="#vowels">母音の形成と共鳴配置</a> — 響きを高く、母音を崩さない</li>
+      <li><span class="toc-num">2.</span><a href="#consonants">子音の調音と連結（レガート）</a> — 息の線を切らずに繋ぐ</li>
+      <li><span class="toc-num">3.</span><a href="#breath">息の支え・アタック・緊張感の維持</a> — 支えと集中を保つ</li>
+      <li><span class="toc-num">4.</span><a href="#special">特殊な発音ルールと特定単語の処理</a> — 単語ごとの勘所</li>
+      <li><span class="toc-num">5.</span><a href="#quickref">クイックリファレンス</a> — 間違えやすい点の一覧</li>
+    </ul>
+  </div>
+
+  <div class="essay">
+
+    <!-- ══════════════ 1. 母音 ══════════════ -->
+    <div class="essay-header" id="vowels">1 — 母音の形成と共鳴配置</div>
+
+    <div class="essay-section">
+      <p class="theme-lead">ドイツ語の歌唱では、母音を「高い響きの位置」に置き続けることが軸になります。音程が下がっても、深い母音でも、響きを落とさず一定に保つのがポイントです。</p>
+
+      <div class="tip">
+        <div class="tip-title">母音の分離と声門破裂音<span class="tag">Glottal Stop</span></div>
+        <div class="tip-body">子音で終わる単語の後に母音で始まる単語が続くとき（例：<span class="w">Christum <mark>an</mark></span>）は、英語のようにリエゾンさせず、<mark>声門閉鎖</mark>で明確に区切ります。母音の頭を一度きちんと立て直すイメージです。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">深い母音「o」も響きは高く<span class="tag">O・M</span></div>
+        <div class="tip-body"><span class="w">von</span> のような深い「o」でも、響きは高い位置に保ちます。音を落とさず顔の表情（頬・目元）を維持し、続く <mark>「m」</mark> もこもらせず高くクリアに響かせます。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">「e」「i」の高い共鳴位置<span class="tag">I・E</span></div>
+        <div class="tip-body">「e」「i」は特に高い共鳴位置に置きます。音程が変わっても<mark>喉を開いたまま</mark>、後ろから息で支え、この高さを一貫して維持します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">長い「a」は鼻腔のラインで響かせる</div>
+        <div class="tip-body"><span class="w">Abend</span> などの長い「a」は、口の中だけでなく<mark>鼻腔のライン</mark>で響かせます。次の子音へ移るときも、この響きの緊張感をゆるめません。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">母音の「柱」を保ち、平たくしない</div>
+        <div class="tip-body">「o」の母音は<mark>縦の柱</mark>をしっかり立てます。日本語の「ホ」のように平べったく横に広がった音にならないよう注意します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">ウムラウトの作り方<span class="tag">ö・ü</span></div>
+        <div class="tip-body">唇は <span class="w">u</span> の形にしながら、<mark>口の奥は「a」の位置</mark>を保ちます。長いウムラウトのときは、鼻の高さのレベルでこの形を一貫してキープします。</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 2. 子音 ══════════════ -->
+    <div class="essay-header" id="consonants" style="margin-top:44px;">2 — 子音の調音と連結（レガート）</div>
+
+    <div class="essay-section">
+      <p class="theme-lead">子音は「音楽を止めるもの」ではなく「線を繋ぐもの」として扱います。多くは上のポジションから引き出し、無声音でも息の流れ（声のライン）を途切れさせないのが要点です。</p>
+
+      <div class="tip">
+        <div class="tip-title">子音のレガート ― 語末と語頭を繋ぐ</div>
+        <div class="tip-body">語末の子音を次の語頭の子音へ繋ぎ、無声音でも息の流れを止めません。<span class="w">t</span><span class="arrow">→</span><span class="w">d</span>、<span class="w">p</span><span class="arrow">→</span><span class="w">b</span> のように、子音どうしを<mark>強固に結びつけて</mark>います。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">「h」は息もれの音<span class="tag">H</span></div>
+        <div class="tip-body">ドイツ語の「h」は日本語の「ハ」とは違い、母音の前に<mark>息もれのある音</mark>が必要です。調音の準備を早めに行い、下から押し上げず<mark>上から引き出す</mark>ように出します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">「l」は明確に、軽く、上から<span class="tag">L</span></div>
+        <div class="tip-body">「l」ははっきり明確に発音します。単語によっては英語の「l」に近い<mark>軽い音</mark>にし、上のポジションから強く引き出します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">B・D・W・Z は上部ポジションから</div>
+        <div class="tip-body">これらの子音は<mark>上部の共鳴ポジション</mark>からアプローチし、発音の瞬間に音程や響きが落ちないようにします。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">語末の「n」は舌をつけたまま繋ぐ<span class="tag">N</span></div>
+        <div class="tip-body">単語の終わりに「n」が来るときは、<mark>舌先を上顎につけたまま</mark>にして、次の単語の最初の子音との物理的なつながりを作ります。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">「z」「st / zt」は前方へ引き出す<span class="tag">Z</span></div>
+        <div class="tip-body">喉の奥に飲み込まず、<mark>前方へ引き出した鋭く明確な子音</mark>にします。舌先は上の歯の裏に保ち、直前の音からはっきり分離させます。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">子音群（クラスター）は先に準備する</div>
+        <div class="tip-body">子音が連続するとき（例：<span class="w">t</span><span class="arrow">→</span><span class="w">g</span>）は、次の子音へ移る前に<mark>最初の子音を完全に形成・準備</mark>しておきます。</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 3. 息・支え ══════════════ -->
+    <div class="essay-header" id="breath" style="margin-top:44px;">3 — 息の支え・アタック・緊張感の維持</div>
+
+    <div class="essay-section">
+      <p class="theme-lead">母音・子音を作っている間も、息の圧力と支えは一定に保ちます。休符でも音楽的な緊張は解かず、力任せではなく息で支えるのが基本です。</p>
+
+      <div class="tip">
+        <div class="tip-title">母音を変形させず、息の圧力を保つ</div>
+        <div class="tip-body"><span class="w">das</span> などを歌うとき、途中で母音を変形させません（<mark>「a」を「u」にしない</mark>）。子音を発音する間も息の圧力と支えを一定に保ち、落とさないようにします。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">母音・「l」始まりは即座のアタック</div>
+        <div class="tip-body">母音や「l」で始まる単語は、<mark>速く・明確で・即座の立ち上がり</mark>（アタック）を必要とします。ためらって遅れないようにします。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">休符で緊張を「解かない」</div>
+        <div class="tip-body">音を切るときに、単に声の緊張をゆるめてはいけません。<mark>音符と音符、単語と単語の間にある音楽的な緊張感</mark>を持続させます。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">物理的な力ではなく息で支える</div>
+        <div class="tip-body"><span class="w">bist</span> の「b」などを物理的な力で無理に押し出しません。<mark>柔らかくリラックスした状態</mark>を保ちながら、息の圧力で支えます。</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 4. 特殊ルール ══════════════ -->
+    <div class="essay-header" id="special" style="margin-top:44px;">4 — 特殊な発音ルールと特定単語の処理</div>
+
+    <div class="essay-section">
+      <p class="theme-lead">「r」の扱いや二重母音、接頭辞など、規則と例外が入り混じる部分です。単語ごとの勘所を押さえておきます。</p>
+
+      <div class="tip">
+        <div class="tip-title">母音化する「r」<span class="tag">vocalic r</span></div>
+        <div class="tip-body"><span class="w">hier</span> / <span class="w">Er</span> / <span class="w">Der</span> のように「r」で終わる単語は、r を<mark>巻かずに母音化した「ア」</mark>として長めに扱います。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">巻く「r」が要る箇所</div>
+        <div class="tip-body"><span class="w">werden</span> や <span class="w">Herzchen</span> など、特定の単語や長い音符で歌う箇所では、r を<mark>軽く巻く</mark>必要があります。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">二重母音の扱い<span class="tag">au・ei</span></div>
+        <div class="tip-body"><span class="w">Glaub</span> の「au」は短い母音として「e」の位置で低く保ちます。<span class="w">Neiget</span> の「ei」は<mark>「i」を強調しすぎず</mark>、主に「a」から「g」へ向かう音にします。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">接頭辞 ver- / ge- の音</div>
+        <div class="tip-body"><span class="w">Verlangen</span> の「ver」は「フィア（fear）」ではなく<mark>「ファ（far）」</mark>寄り。<span class="w">Getan</span> の「ge」は<mark>開いた「e」</mark>で、フランス語のような曖昧音にならないよう注意します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">意味を決める語末子音を立てる</div>
+        <div class="tip-body"><span class="w">Schlaft</span>（眠り）の「t」や <span class="w">ruht</span> の最後の「t」など、<mark>言葉の意味を決定づける語末の子音</mark>が確実に発音されているか確認します。</div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-title">単語ごとの細かな微調整</div>
+        <div class="tip-body"><span class="w">Gnade</span> は唇を「u」・口の奥を「a」に。<span class="w">Jesus Christ</span> の「j」は<mark>半母音の「i」</mark>として扱う ― といった、単語の特性に合わせた微調整を行います。</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 5. クイックリファレンス ══════════════ -->
+    <div class="essay-header" id="quickref" style="margin-top:44px;">5 — クイックリファレンス</div>
+
+    <div class="essay-section">
+      <div class="essay-section-title">崩れやすい点の早見表</div>
+      <p class="essay-body">練習中に自分が崩しやすい箇所を、下の表でチェックしてください。</p>
+
+      <table class="check-table">
+        <thead>
+          <tr>
+            <th>場面</th>
+            <th>やりがち</th>
+            <th>目指す形</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cd-char">母音＋母音の連結</td>
+            <td class="cd-wrong">なめらかに繋ぐ</td>
+            <td class="cd-right">声門閉鎖で分離（<span class="w">Christum an</span>）</td>
+          </tr>
+          <tr>
+            <td class="cd-char">深い「o」</td>
+            <td class="cd-wrong">響きも一緒に落ちる</td>
+            <td class="cd-right">響きは高い位置のまま（<span class="w">von</span>）</td>
+          </tr>
+          <tr>
+            <td class="cd-char">「o」の母音</td>
+            <td class="cd-wrong">平たい「ホ」に広がる</td>
+            <td class="cd-right">縦の柱を立てる</td>
+          </tr>
+          <tr>
+            <td class="cd-char">語末子音</td>
+            <td class="cd-wrong">息を止めて切る</td>
+            <td class="cd-right">次の語頭へ息の線で繋ぐ</td>
+          </tr>
+          <tr>
+            <td class="cd-char">「h」</td>
+            <td class="cd-wrong">日本語の「ハ」</td>
+            <td class="cd-right">上から引き出す息もれの音</td>
+          </tr>
+          <tr>
+            <td class="cd-char">「z」「st」</td>
+            <td class="cd-wrong">奥に飲み込む</td>
+            <td class="cd-right">前方へ鋭く引き出す</td>
+          </tr>
+          <tr>
+            <td class="cd-char">歌唱中の母音</td>
+            <td class="cd-wrong">途中で変形（a→u）</td>
+            <td class="cd-right">母音を保ち息の圧力を一定に</td>
+          </tr>
+          <tr>
+            <td class="cd-char">休符</td>
+            <td class="cd-wrong">緊張を解いて脱力</td>
+            <td class="cd-right">音楽的緊張を保ったまま切る</td>
+          </tr>
+          <tr>
+            <td class="cd-char">語末の「r」</td>
+            <td class="cd-wrong">巻いて発音</td>
+            <td class="cd-right">母音化した「ア」（<span class="w">hier, Der</span>）</td>
+          </tr>
+          <tr>
+            <td class="cd-char">接頭辞 ver-</td>
+            <td class="cd-wrong">「フィア」</td>
+            <td class="cd-right">「ファ」寄り（<span class="w">Verlangen</span>）</td>
+          </tr>
+          <tr>
+            <td class="cd-char">語末の「t」</td>
+            <td class="cd-wrong">あいまい・脱落</td>
+            <td class="cd-right">意味を決める子音として立てる</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="foot">
+      合唱団の練習音源6件をもとに書き出された発音・発声の指摘事項を、テーマ別に再構成したもの。<br>
+      具体的な発音記号・文字ルールは「ドイツ語発音ガイド」を参照。
+    </div>
+
+  </div><!-- /essay -->
+</div><!-- /page -->
+</body>
+</html>
