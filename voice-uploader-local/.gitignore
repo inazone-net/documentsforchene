@@ -1,0 +1,4 @@
+# 秘密情報と実データはコミットしない
+app/config.php
+data/*
+!data/.htaccess
