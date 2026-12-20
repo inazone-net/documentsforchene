@@ -27,13 +27,22 @@ iPhone のボイスメモや Android の録音アプリで録ったファイル�
 
 ## ファイル構成
 
-| パス | 置き場所（さくら） | 内容 |
-|---|---|---|
-| `public/` | `~/www/voice/` | 公開する画面（アップロード・一覧）|
-| `app/`, `bin/`, `data/`, `prompt.txt` | `~/voice-uploader/` | 本体（公開フォルダの外） |
-| `gas/` | Google Apps Script | Google 側のプログラム |
+このフォルダ（`voice-uploader/`）を**丸ごと**、公開フォルダの下の好きな場所に置くだけで動きます。
+以下では `~/www/voice/` に置いた例で説明します（`~` は `/home/アカウント名`。URL は `https://ドメイン/voice/`）。
 
-`~` は `/home/アカウント名`。`public/_boot.php` が `~/www/voice/` から `~/voice-uploader/` を読み込みます。別の場所に置く場合は `_boot.php` の1行を書き換えてください。
+```
+~/www/voice/
+├── .htaccess        ← app/ や data/ を外から見えなくする大事なファイル（必ず一緒に置く）
+├── index.php など   ← 画面（アップロード・一覧）
+├── app/             ← 本体と設定（config.php）
+├── bin/             ← 定期実行（CRON）用のスクリプト
+├── gas/             ← Google Apps Script に貼るコード（さくらには置かなくてもよい）
+└── data/            ← 録音とデータベース（自動で作られる）
+```
+
+`app/`・`data/`・`bin/`・`gas/` はブラウザから開けないようにしてあります（開くと「Forbidden」）。
+FTP ソフトによっては「.」で始まるファイル（`.htaccess`）が隠れていて送られないことがあります。
+その場合は安全のため画面に「安全のため停止しています」と出て動かないので、隠しファイルも含めて置き直してください。
 
 ---
 
@@ -72,19 +81,18 @@ iPhone のボイスメモや Android の録音アプリで録ったファイル�
 
 1. **PHP のバージョン**：コントロールパネル →「スクリプト設定」→「言語バージョン設定」で **PHP 8.1 以上**
 2. **SSL**：独自ドメインなら「ドメイン/SSL」で無料 SSL を有効に（`https://` で使うため）
-3. **ファイルを置く**（ファイルマネージャーか FTP）
-   - `public/` の中身 → `~/www/voice/`
-   - `app/`、`bin/`、`data/`、`prompt.txt` → `~/voice-uploader/`
-4. **設定ファイル**：`~/voice-uploader/app/config.sample.php` をコピーして `config.php` を作り、次を書き換える
+3. **ファイルを置く**（ファイルマネージャーか FTP）：`voice-uploader/` の中身を全部 `~/www/voice/` へ
+4. **設定ファイル**：`~/www/voice/app/config.sample.php` をコピーして `config.php` を作り、次を書き換える
    - `upload_password`（団員用）、`admin_password`（管理者用）
    - `gas_url`（1-2 の 6）、`gas_secret`（1-2 の 5）
    - `gemini_api_key`（1-1）
    - `webhook_url`（1-3）
 5. **CRON**：コントロールパネル →「スクリプト設定」→「CRON 設定」→ 追加
-   - 実行コマンド：`/usr/local/bin/php /home/アカウント名/voice-uploader/bin/worker.php`
+   - 実行コマンド：`/usr/local/bin/php /home/アカウント名/www/voice/bin/worker.php`
    - 実行間隔：5分おき（例：分を `*/5`、または 0,5,10,…,55）
 6. スマホで `https://ドメイン/voice/` を開き、パスワードでログインして試しにアップロード
    → 設定した待ち時間（初期値10分）後の CRON で Drive に保存され、通知が届きます
+   - 確認：`https://ドメイン/voice/data/` を開いて「Forbidden」（または「Not Found」）と出れば OK
 
 > 一覧画面（管理者のみ）で、録音日時が違っていたら手で直せます（直すと番号も振り直されます）。
 > 失敗したものの「再試行」、「分析し直す」、削除（Drive 側はゴミ箱へ）もここから。
@@ -99,7 +107,7 @@ iPhone のボイスメモや Android の録音アプリで録ったファイル�
 ---
 
 ## 分析内容を変えるには
-`~/voice-uploader/prompt.txt` が Gemini への指示文です。書き換えるだけで次の分析から反映されます。
+`~/www/voice/app/prompt.txt` が Gemini への指示文です。書き換えるだけで次の分析から反映されます。
 空にすると分析をせず、Drive 保存と通知だけ行います。
 
 ## 録音日時の読み取り方
@@ -130,7 +138,7 @@ Android の一部アプリは「録音を**終えた**時刻」をメタデー�
 
 ## うまくいかないとき
 - **一覧が「送信待ち」のまま**：CRON が動いているか、`gas_url`／`gas_secret` が正しいかを確認。
-  サーバーに SSH できるなら `php ~/voice-uploader/bin/worker.php` を手で実行するとログが出ます。
+  サーバーに SSH できるなら `php ~/www/voice/bin/worker.php` を手で実行するとログが出ます。
 - **「GAS の応答が不正です」**：ウェブアプリのアクセス権が「全員」になっているか、`Code.gs` を直した後に新バージョンでデプロイしたかを確認。
 - **分析が「エラー」**：無料枠の回数・量の制限にかかった可能性があります。時間をおいて一覧の「再試行」を。
   長い録音（1〜2時間以上）で続く場合は、録音を分けるか `gemini_model` を変えてみてください。

@@ -1,5 +1,0 @@
-# _boot.php を直接開かれても何も起きないが念のため
-<Files "_boot.php">
-  Require all denied
-</Files>
-Options -Indexes

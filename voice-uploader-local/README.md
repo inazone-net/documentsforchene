@@ -10,7 +10,7 @@ iPhone のボイスメモや Android の録音アプリで録ったファイル�
 2. （設定すれば）Discord / Slack に「◯◯さんが3件アップしました」と通知
 3. 一覧画面で、日付ごとに**再生・ダウンロード・その日の分をまとめて zip でダウンロード**
 
-ができます。保存されたファイルは `~/voice-uploader-local/data/files/` に `yyyymmdd_N.m4a` の名前で並ぶので、FTP やファイルマネージャーからそのまま取り出すこともできます。
+ができます。保存されたファイルは `~/www/voice/data/files/` に `yyyymmdd_N.m4a` の名前で並ぶので、FTP やファイルマネージャーからそのまま取り出すこともできます。
 
 ## できること（権限）
 
@@ -22,24 +22,31 @@ iPhone のボイスメモや Android の録音アプリで録ったファイル�
 
 ## ファイル構成
 
-| パス | 置き場所（さくら） | 内容 |
-|---|---|---|
-| `public/` | `~/www/voice/` | 公開する画面（アップロード・一覧・ダウンロード）|
-| `app/`, `data/` | `~/voice-uploader-local/` | 本体と保存データ（公開フォルダの外） |
+このフォルダ（`voice-uploader-local/`）を**丸ごと**、公開フォルダの下の好きな場所に置くだけで動きます。
+以下では `~/www/voice/` に置いた例で説明します（`~` は `/home/アカウント名`。URL は `https://ドメイン/voice/`）。
 
-`~` は `/home/アカウント名`。`public/_boot.php` が `~/www/voice/` から `~/voice-uploader-local/` を読み込みます。別の場所に置く場合は `_boot.php` の1行を書き換えてください。
+```
+~/www/voice/
+├── .htaccess        ← app/ や data/ を外から見えなくする大事なファイル（必ず一緒に置く）
+├── index.php など   ← 画面（アップロード・一覧・ダウンロード）
+├── app/             ← 本体と設定（config.php）
+└── data/            ← 録音とデータベース（自動で作られる）
+```
+
+`app/`・`data/` はブラウザから開けないようにしてあります（開くと「Forbidden」）。
+FTP ソフトによっては「.」で始まるファイル（`.htaccess`）が隠れていて送られないことがあります。
+その場合は安全のため画面に「安全のため停止しています」と出て動かないので、隠しファイルも含めて置き直してください。
 
 ## セットアップ
 
 1. **PHP のバージョン**：コントロールパネル →「スクリプト設定」→「言語バージョン設定」で **PHP 8.1 以上**
 2. **SSL**：独自ドメインなら「ドメイン/SSL」で無料 SSL を有効に（`https://` で使うため）
-3. **ファイルを置く**（ファイルマネージャーか FTP）
-   - `public/` の中身 → `~/www/voice/`
-   - `app/`、`data/` → `~/voice-uploader-local/`
-4. **設定ファイル**：`~/voice-uploader-local/app/config.sample.php` をコピーして `config.php` を作り、次を書き換える
+3. **ファイルを置く**（ファイルマネージャーか FTP）：`voice-uploader-local/` の中身を全部 `~/www/voice/` へ
+4. **設定ファイル**：`~/www/voice/app/config.sample.php` をコピーして `config.php` を作り、次を書き換える
    - `upload_password`（団員用）、`admin_password`（管理者用）
    - 通知したい場合だけ `webhook_url` と `site_url`（下記）
 5. スマホで `https://ドメイン/voice/` を開き、パスワードでログインして試しにアップロード
+   - 確認：`https://ドメイン/voice/data/` を開いて「Forbidden」（または「Not Found」）と出れば OK
 
 ### 通知（任意）
 - **Discord**：通知したいチャンネルの「⚙ チャンネルの編集」→「連携サービス」→「ウェブフック」→「新しいウェブフック」→「ウェブフック URL をコピー」

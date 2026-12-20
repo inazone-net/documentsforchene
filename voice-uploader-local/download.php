@@ -4,7 +4,7 @@
  *   download.php?id=12          → 1ファイル（?play=1 ならブラウザで再生）
  *   download.php?date=20261212  → その日の録音をまとめて zip
  */
-require __DIR__ . '/_boot.php';
+require __DIR__ . '/app/bootstrap.php';
 start_session();
 if (!role()) {
     http_response_code(401);

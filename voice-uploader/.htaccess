@@ -1,0 +1,10 @@
+# このフォルダごと公開フォルダ（例: ~/www/voice/）に置いて使います。
+Options -Indexes
+
+# 本体（app）・保存データ（data）・定期実行（bin）・設定用の gas は、外から開けないようにする
+RedirectMatch 404 /(app|data|bin|gas)(/|$)
+
+# README や .gitignore なども見せない
+<FilesMatch "^(\.|README)">
+  Require all denied
+</FilesMatch>

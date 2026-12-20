@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/_boot.php';
+require __DIR__ . '/app/bootstrap.php';
 start_session();
 if (!role()) {
     header('Location: ./');

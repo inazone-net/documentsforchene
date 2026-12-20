@@ -9,6 +9,15 @@ if (!is_file($configFile)) {
 $GLOBALS['CFG'] = require $configFile;
 date_default_timezone_set(cfg('timezone'));
 
+// 公開フォルダに置いたとき、app/ や data/ を外から見えなくしているのは .htaccess。
+// FTP で隠しファイルが送られなかった場合などに録音が丸見えにならないよう、無ければ止める。
+if (PHP_SAPI !== 'cli' && !is_file(dirname(__DIR__) . '/.htaccess')) {
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit("安全のため停止しています: このフォルダに .htaccess がありません。\n"
+        . "「.」で始まるファイルも含めてアップロードしてください（FTP ソフトの「隠しファイルを表示」を有効に）。");
+}
+
 require_once __DIR__ . '/Mp4Meta.php';
 require_once __DIR__ . '/Recordings.php';
 require_once __DIR__ . '/Google.php';
@@ -21,9 +30,14 @@ function cfg(string $key, mixed $default = null): mixed
 
 function data_dir(string $sub = ''): string
 {
-    $dir = rtrim(cfg('data_dir'), '/') . ($sub !== '' ? '/' . $sub : '');
+    $base = rtrim(cfg('data_dir'), '/');
+    $dir = $base . ($sub !== '' ? '/' . $sub : '');
     if (!is_dir($dir)) {
         mkdir($dir, 0700, true);
+    }
+    if (!is_file("$base/.htaccess")) {
+        // 保存データを外から開けないように（アップロード時に抜けていても自動で作る）
+        file_put_contents("$base/.htaccess", "Require all denied\n");
     }
     return $dir;
 }

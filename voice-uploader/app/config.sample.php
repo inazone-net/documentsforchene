@@ -36,7 +36,7 @@ return [
     // モデル名。'gemini-flash-latest' は常に最新の Flash を指す別名
     'gemini_model'    => 'gemini-flash-latest',
     // 分析指示（プロンプト）のファイル
-    'prompt_file'     => __DIR__ . '/../prompt.txt',
+    'prompt_file'     => __DIR__ . '/prompt.txt',
 
     // ---- 通知（Discord / Slack の Webhook URL）----
     // Discord: https://discord.com/api/webhooks/... / Slack: https://hooks.slack.com/services/...
@@ -46,5 +46,7 @@ return [
 
     // ---- その他 ----
     'timezone'        => 'Asia/Tokyo',
+    // 録音・データベースの保存先。初期値はこのフォルダ内の data/（.htaccess で外から見えないようにしてある）。
+    // より安全にしたい場合は、公開フォルダの外（例: '/home/アカウント名/voice-data'）を指定してもよい。
     'data_dir'        => __DIR__ . '/../data',
 ];
