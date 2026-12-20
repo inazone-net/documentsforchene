@@ -13,8 +13,19 @@
       headers: { 'X-CSRF-Token': csrf, ...(json ? { 'Content-Type': 'application/json' } : {}) },
       body: json ? JSON.stringify(json) : body,
     });
+    const text = await res.text();
     let data;
-    try { data = await res.json(); } catch { data = { error: `サーバーエラー (HTTP ${res.status})` }; }
+    try {
+      data = JSON.parse(text);
+    } catch {
+      // PHP より手前（WAF やサーバー設定）で止められると、JSON ではなく HTML が返ってくる
+      const step = { init: '送信準備', chunk: '送信中', finish: '登録', notify: '通知' }[action] || action;
+      const title = (text.match(/<title>([^<]*)<\/title>/i) || [])[1]
+        || text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+      let msg = `サーバーに止められました（${step}・HTTP ${res.status}${title ? '・' + title : ''}）`;
+      if (res.status === 403) msg += '。さくらの WAF が原因のことが多いです（README の「うまくいかないとき」参照）';
+      data = { error: msg };
+    }
     if (!res.ok && !data.error) data.error = `HTTP ${res.status}`;
     data.status = res.status;
     return data;
