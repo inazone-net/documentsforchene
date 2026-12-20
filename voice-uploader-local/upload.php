@@ -8,7 +8,10 @@
  *     POST ?action=status&ids=1,2,3 → 現在の名前（番号振り直し後）
  *     POST ?action=notify JSON {ids:[1,2,3]} → まとめて Discord / Slack に通知
  *   iPhone ショートカット等から（一括送信）:
- *     POST multipart: file=音声, token=API トークン, uploader=名前（任意）
+ *     POST multipart: file=音声, uploader=名前（任意）
+ *
+ * パスワードは不要（誰でもアップロードできる）。ブラウザからの送信は、
+ * 他のサイトから勝手に送らせられないよう、送信画面で発行した CSRF トークンを確認する。
  */
 require __DIR__ . '/app/bootstrap.php';
 
@@ -21,13 +24,13 @@ function notify_text(array $rows, string $uploader): string
         $lines[] = '・' . Recordings::describe($r);
     }
     if (cfg('site_url')) {
-        $lines[] = rtrim((string)cfg('site_url'), '/') . '/list.php';
+        $lines[] = rtrim((string)cfg('site_url'), '/') . '/';
     }
     return implode("\n", $lines);
 }
 
 // ---- ショートカット用：一括送信 ----
-if (isset($_FILES['file']) && api_token_ok()) {
+if (isset($_FILES['file'])) {
     $f = $_FILES['file'];
     if ($f['error'] !== UPLOAD_ERR_OK) {
         json_out(['error' => 'アップロードエラー（コード ' . $f['error'] . '）。php.ini の upload_max_filesize を確認してください'], 400);
@@ -51,9 +54,6 @@ if (isset($_FILES['file']) && api_token_ok()) {
 
 // ---- ブラウザから ----
 start_session();
-if (!role()) {
-    json_out(['error' => 'ログインしてください'], 401);
-}
 check_csrf();
 session_write_close(); // 分割送信を並行しても詰まらないように
 

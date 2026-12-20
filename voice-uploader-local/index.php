@@ -1,16 +1,23 @@
 <?php
+/**
+ * 録音を見せるページ（閲覧専用・パスワード不要）
+ * 日付ごとに録音が並び、その場で再生・ダウンロードできる。
+ */
 require __DIR__ . '/app/bootstrap.php';
-start_session();
 
-$loginError = '';
-if (($_POST['do'] ?? '') === 'login') {
-    if (!login((string)($_POST['password'] ?? ''))) {
-        $loginError = 'パスワードが違います';
-        usleep(800000);
-    } else {
-        header('Location: ./');
-        exit;
-    }
+$days = [];
+foreach (db()->query('SELECT * FROM recordings WHERE deleted = 0 ORDER BY rec_date DESC, recorded_at') as $r) {
+    $days[$r['rec_date']][] = $r;
+}
+$canZip = class_exists('ZipArchive');
+$title = (string)cfg('site_title', '練習録音');
+$week = ['日', '月', '火', '水', '木', '金', '土'];
+$openDays = 3; // 新しい順にこの日数ぶんは最初から開いておく
+
+function fmt_day(string $ymd, array $week): string
+{
+    $t = mktime(0, 0, 0, (int)substr($ymd, 4, 2), (int)substr($ymd, 6, 2), (int)substr($ymd, 0, 4));
+    return date('Y年n月j日', $t) . '（' . $week[(int)date('w', $t)] . '）';
 }
 ?>
 <!DOCTYPE html>
@@ -18,53 +25,66 @@ if (($_POST['do'] ?? '') === 'login') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="csrf" content="<?= h($_SESSION['csrf']) ?>">
 <meta name="robots" content="noindex,nofollow">
-<title>練習録音アップロード</title>
+<title><?= h($title) ?></title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<h1>練習録音アップロード</h1>
-<p class="sub">ボイスメモなどで録音したファイルを送ると、録音日時順に「yyyymmdd_1.m4a」の形で名前を付けて保存します。</p>
+<body class="view">
 
-<?php if (!role()): ?>
-  <form class="card" method="post">
-    <input type="hidden" name="do" value="login">
-    <label for="pw">パスワード</label>
-    <input type="password" id="pw" name="password" autocomplete="current-password" required>
-    <?php if ($loginError): ?><p class="err"><?= h($loginError) ?></p><?php endif ?>
-    <p><button type="submit">ログイン</button></p>
-  </form>
-<?php else: ?>
-  <nav>
-    <a href="list.php">録音一覧・ダウンロード</a>
-    <a href="logout.php">ログアウト</a>
-  </nav>
+<header class="hero">
+  <h1><?= h($title) ?></h1>
+  <p class="sub">練習の録音を日付ごとにまとめています。▶ で再生、続けて次の録音も流れます。</p>
+  <a class="btn" href="send.php">＋ 録音を送る</a>
+</header>
 
-  <div class="card">
-    <label for="uploader">あなたの名前（任意・この端末に記憶します）</label>
-    <input type="text" id="uploader" maxlength="40" placeholder="例: 山田（テノール）">
-  </div>
-
-  <div class="card">
-    <label class="drop" id="drop">
-      🎙️ ここをタップして録音ファイルを選ぶ<br><span class="note">複数まとめて選べます</span>
-      <input type="file" id="files" multiple accept="audio/*,.m4a,.mp4,.aac,.mp3,.wav,.3gp,.ogg,.opus,.flac,.amr">
-    </label>
-    <div id="list" style="margin-top:12px"></div>
-  </div>
-
-  <details class="card">
-    <summary>iPhone のボイスメモからファイルを選ぶには</summary>
-    <ol class="note">
-      <li>ボイスメモで録音を開き「…」→「共有」→「"ファイル"に保存」</li>
-      <li>この画面で上の枠をタップ →「ファイルを選択」→ 保存した録音を選ぶ</li>
-    </ol>
-    <p class="note">Android は録音アプリの保存先（例: 「Recordings」「Voice Recorder」フォルダ）から選んでください。<br>
-    録音日時はファイルの中の情報から読み取ります。読み取れない場合はファイル名・ファイルの日時を使います。</p>
-  </details>
-
-<script src="app.js"></script>
+<?php if (!$days): ?>
+  <p class="card note">まだ録音はありません。「録音を送る」から追加してください。</p>
 <?php endif ?>
+
+<?php $i = 0; $month = ''; ?>
+<?php foreach ($days as $date => $rows): ?>
+  <?php $m = substr($date, 0, 6); if ($m !== $month): $month = $m; ?>
+    <h2 class="month"><?= (int)substr($m, 0, 4) ?>年<?= (int)substr($m, 4, 2) ?>月</h2>
+  <?php endif ?>
+  <?php $total = array_sum(array_map(fn($r) => (float)$r['duration'], $rows)); ?>
+  <details class="card day" <?= $i++ < $openDays ? 'open' : '' ?>>
+    <summary>
+      <span class="day-title"><?= h(fmt_day($date, $week)) ?></span>
+      <span class="note"><?= count($rows) ?>件<?= $total > 0 ? '・計 ' . fmt_duration($total) : '' ?></span>
+    </summary>
+    <ol class="tracks">
+      <?php foreach ($rows as $r): ?>
+      <li class="track">
+        <div class="track-head">
+          <span class="num"><?= h((string)preg_replace('/^\d{8}_(\d+)\..*$/', '$1', $r['name'])) ?></span>
+          <span class="track-name"><?= h($r['name']) ?></span>
+          <a class="dl" href="download.php?id=<?= (int)$r['id'] ?>" title="ダウンロード">⬇︎</a>
+        </div>
+        <div class="note">
+          <?= date('H:i', (int)$r['recorded_at']) ?> 録音・<?= fmt_duration($r['duration'] ? (float)$r['duration'] : null) ?>
+          <?= $r['uploader'] !== '' ? '・' . h($r['uploader']) : '' ?>
+        </div>
+        <audio controls preload="none" src="download.php?id=<?= (int)$r['id'] ?>&amp;play=1"></audio>
+      </li>
+      <?php endforeach ?>
+    </ol>
+    <?php if ($canZip && count($rows) > 1): ?>
+      <p class="zip"><a href="download.php?date=<?= h($date) ?>">この日の録音をまとめてダウンロード（zip）</a></p>
+    <?php endif ?>
+  </details>
+<?php endforeach ?>
+
+<footer class="foot"><a href="admin.php">管理</a></footer>
+
+<script>
+// 1つ再生したら他は止め、終わったら同じ日の次の録音を続けて再生する
+document.querySelectorAll('audio').forEach((a, _, all) => {
+  a.addEventListener('play', () => all.forEach(b => { if (b !== a) b.pause(); }));
+  a.addEventListener('ended', () => {
+    const next = a.closest('.track').nextElementSibling;
+    if (next) next.querySelector('audio').play();
+  });
+});
+</script>
 </body>
 </html>

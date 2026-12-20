@@ -8,3 +8,8 @@ RedirectMatch 404 /(app|data|bin|gas)(/|$)
 <FilesMatch "^(\.|README)">
   Require all denied
 </FilesMatch>
+
+# 検索エンジンに載せない（録音ファイルも含めて）
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

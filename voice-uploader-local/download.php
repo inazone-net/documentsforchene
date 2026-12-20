@@ -5,12 +5,6 @@
  *   download.php?date=20261212  → その日の録音をまとめて zip
  */
 require __DIR__ . '/app/bootstrap.php';
-start_session();
-if (!role()) {
-    http_response_code(401);
-    exit('ログインしてください');
-}
-session_write_close();
 
 if (isset($_GET['date'])) {
     $date = (string)$_GET['date'];

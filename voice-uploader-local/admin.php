@@ -1,14 +1,48 @@
 <?php
 require __DIR__ . '/app/bootstrap.php';
 start_session();
-if (!role()) {
-    header('Location: ./');
+
+// ---- 管理者ログイン ----
+if (role() !== 'admin') {
+    $err = '';
+    if (($_POST['do'] ?? '') === 'login') {
+        if (login((string)($_POST['password'] ?? ''))) {
+            header('Location: admin.php');
+            exit;
+        }
+        usleep(800000);
+        $err = 'パスワードが違います';
+    }
+    ?>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>管理｜練習録音</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>管理</h1>
+<nav><a href="./">← 録音を聞く</a></nav>
+<form class="card" method="post">
+  <input type="hidden" name="do" value="login">
+  <label for="pw">管理者パスワード</label>
+  <input type="password" id="pw" name="password" autocomplete="current-password" required>
+  <?php if ($err): ?><p class="err"><?= h($err) ?></p><?php endif ?>
+  <p><button type="submit">ログイン</button></p>
+  <p class="note">録音日時の修正・削除ができます。録音を聞く・送るだけならログインは不要です。</p>
+</form>
+</body>
+</html>
+    <?php
     exit;
 }
-$isAdmin = role() === 'admin';
+$isAdmin = true;
 
 $msg = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $isAdmin) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $id = (int)($_POST['id'] ?? 0);
     try {
@@ -43,12 +77,12 @@ $canZip = class_exists('ZipArchive');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>録音一覧</title>
+<title>管理｜練習録音</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>録音一覧</h1>
-<nav><a href="./">アップロード</a><a href="logout.php">ログアウト</a></nav>
+<h1>管理</h1>
+<nav><a href="./">録音を聞く</a><a href="send.php">録音を送る</a><a href="logout.php">ログアウト</a></nav>
 <?php if ($msg): ?><p class="card"><?= h($msg) ?></p><?php endif ?>
 <?php if (!$days): ?><p class="card note">まだ録音はありません。</p><?php endif ?>
 

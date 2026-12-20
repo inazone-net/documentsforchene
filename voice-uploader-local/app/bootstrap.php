@@ -96,19 +96,16 @@ function start_session(): void
     }
 }
 
+/** 管理者としてログイン（アップロード・閲覧にはログイン不要） */
 function login(string $password): ?string
 {
-    $role = null;
-    if (cfg('admin_password') !== '' && hash_equals((string)cfg('admin_password'), $password)) {
-        $role = 'admin';
-    } elseif (cfg('upload_password') !== '' && hash_equals((string)cfg('upload_password'), $password)) {
-        $role = 'member';
+    $admin = (string)cfg('admin_password', '');
+    if ($admin === '' || str_starts_with($admin, 'ここを') || !hash_equals($admin, $password)) {
+        return null;
     }
-    if ($role) {
-        session_regenerate_id(true);
-        $_SESSION['role'] = $role;
-    }
-    return $role;
+    session_regenerate_id(true);
+    $_SESSION['role'] = 'admin';
+    return 'admin';
 }
 
 function role(): ?string
@@ -122,13 +119,6 @@ function check_csrf(): void
     if (!is_string($t) || !hash_equals($_SESSION['csrf'] ?? '', $t)) {
         json_out(['error' => '画面を再読み込みしてください（CSRF）'], 403);
     }
-}
-
-function api_token_ok(): bool
-{
-    $token = (string)cfg('api_token', '');
-    $given = $_SERVER['HTTP_X_API_TOKEN'] ?? ($_POST['token'] ?? ($_GET['token'] ?? ''));
-    return $token !== '' && is_string($given) && hash_equals($token, $given);
 }
 
 // ---------------- 出力 ----------------
